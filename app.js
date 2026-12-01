@@ -40,9 +40,13 @@ const I = {
   star: '<svg viewBox="0 0 24 24"><path class="ln" fill="#FFC93D" d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path class="ln" fill="#FF5C9E" d="M12 20.5C5.5 16 3 12.8 3 9.5 3 6.9 5 5 7.4 5c1.9 0 3.5 1.1 4.6 2.8C13.1 6.1 14.7 5 16.6 5 19 5 21 6.9 21 9.5c0 3.3-2.5 6.5-9 11z"/></svg>',
   flag: '<svg viewBox="0 0 24 24"><path class="ln" fill="none" d="M5 21V4"/><path class="ln" fill="#9FD8FF" d="M5 4h12l-2.5 4L17 12H5z"/></svg>',
-  sparkle: '<svg viewBox="0 0 24 24"><path class="ln" fill="#FFC93D" d="M12 2.5c.9 4.6 2.9 6.6 7.5 7.5-4.6.9-6.6 2.9-7.5 7.5-.9-4.6-2.9-6.6-7.5-7.5 4.6-.9 6.6-2.9 7.5-7.5z"/></svg>'
+  sparkle: '<svg viewBox="0 0 24 24"><path class="ln" fill="#FFC93D" d="M12 2.5c.9 4.6 2.9 6.6 7.5 7.5-4.6.9-6.6 2.9-7.5 7.5-.9-4.6-2.9-6.6-7.5-7.5 4.6-.9 6.6-2.9 7.5-7.5z"/></svg>',
+  go: '<svg viewBox="0 0 24 24"><path class="ln" fill="none" stroke-width="3" d="M7.5 16.5l9-9M9.5 7.5h7v7"/></svg>'
 };
 const ICON_OK = name => Object.prototype.hasOwnProperty.call(I, name);
+/* card links: https only, opened in a new tab */
+const linkOf = u => (typeof u === "string" && u.length < 300 && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>\\]*)?$/i.test(u)) ? u : null;
+const goTo = (url, title) => url ? { href: url, target: "_blank", rel: "noopener noreferrer", title: title || null } : {};
 
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
@@ -205,7 +209,11 @@ function renderHero() {
 
   const sum = S.hq.get("summary") || {};
   const wait = Array.isArray(sum.waiting) ? sum.waiting.slice(0, 6) : [];
-  $("#waiting").replaceChildren(...(S.got.hq ? listOr(wait.map(w => h("li", { class: "li" }, ic(ICON_OK(w && w.icon) ? w.icon : "flag", "li-ic"), h("span", { class: "what", text: str(w && w.t, 70) }))), "Nothing waiting on you") : [h("li", { class: "empty", text: "Loading…" })]));
+  $("#waiting").replaceChildren(...(S.got.hq ? listOr(wait.map(w => {
+    const kids = [ic(ICON_OK(w && w.icon) ? w.icon : "flag", "li-ic"), h("span", { class: "what", text: str(w && w.t, 70) })];
+    const url = linkOf(w && w.url);
+    return url ? h("li", null, h("a", { class: "li linked", ...goTo(url) }, ...kids, ic("go", "go go-sm"))) : h("li", { class: "li" }, ...kids);
+  }), "Nothing waiting on you") : [h("li", { class: "empty", text: "Loading…" })]));
 }
 
 /* ---------- marketing ---------- */
@@ -219,7 +227,8 @@ function renderMarket() {
     const next = st.next
       ? h("div", { class: "next" }, ic("clock", "next-ic"), h("b", { text: relDay(st.next.date) + (st.next.time ? " · " + fmtTime(st.next.time) : "") }), h("span", { text: st.next.title }))
       : h("div", { class: "next" }, ic("clock", "next-ic"), h("span", { text: "Nothing lined up yet" }));
-    return h("article", { class: "mkt sticker pop" + (first ? " rise" : ""), style: `--i:${i}` },
+    const url = linkOf(c.url);
+    return h(url ? "a" : "article", { class: "mkt sticker pop" + (url ? " linked" : "") + (first ? " rise" : ""), style: `--i:${i}`, ...goTo(url, "Open " + str(c.name, 30)) },
       h("div", { class: "mkt-top" },
         ic(ICON_OK(id) ? id : "sparkle", "brand-tile"),
         h("div", { class: "mkt-name" }, h("h3", { text: str(c.name, 30) }), c.handle ? h("span", { class: "handle", text: "@" + str(c.handle, 30) }) : null),
@@ -227,7 +236,8 @@ function renderMarket() {
       h("div", { class: "nums" },
         h("div", { class: "num" }, h("b", { text: String(st.out) }), h("span", { text: "posted" })),
         h("div", { class: "num" }, h("b", { text: String(st.up) }), h("span", { text: "lined up" }))),
-      next);
+      next,
+      url ? ic("go", "go") : null);
   });
   const m = S.hq.get("marketing") || {};
   const cap = num(m.cap) || 20;
@@ -243,9 +253,11 @@ function renderMarket() {
       h("div", { class: "jar-glass" }, h("div", { class: "jar-fill" + (used >= cap ? " full" : "") + (used === 0 ? " zero" : ""), style: `--h:${pct}%` }), h("b", { class: "jar-n", text: String(used) })),
       h("span", { class: "jar-m", text: MON[dt.getMonth()] })));
   }
-  cards.push(h("article", { class: "quota sticker pop" + (first ? " rise" : ""), style: `--i:${nets.length}` },
+  const murl = linkOf(m.url);
+  cards.push(h(murl ? "a" : "article", { class: "quota sticker pop" + (murl ? " linked" : "") + (first ? " rise" : ""), style: `--i:${nets.length}`, ...goTo(murl, "Open " + str(m.tool || "Metricool", 20)) },
     h("div", { class: "quota-top" }, h("h3", { text: "Free posts" }), h("span", { class: "chip", text: `${str(m.tool || "Metricool", 20)} · ${cap} a month` })),
-    h("div", { class: "jars" }, ...jars)));
+    h("div", { class: "jars" }, ...jars),
+    murl ? ic("go", "go") : null));
   grid.replaceChildren(...cards);
 }
 
@@ -259,10 +271,12 @@ function renderShops() {
     street.replaceChildren(...shops.map(([id, c], i) => {
       const s = ["open", "waiting", "todo", "planned"].includes(c.status) ? c.status : "planned";
       const lines = Array.isArray(c.lines) ? c.lines.slice(0, 3) : [];
-      return h("article", { class: "shop" + (first ? " rise" : ""), "data-s": s, style: `--i:${i};--c:${AWNING[id] || "var(--pink)"}` },
+      const url = linkOf(c.url);
+      return h(url ? "a" : "article", { class: "shop" + (url ? " linked" : "") + (first ? " rise" : ""), "data-s": s, style: `--i:${i};--c:${AWNING[id] || "var(--pink)"}`, ...goTo(url, "Open " + str(c.name, 30)) },
         h("div", { class: "awning" }),
         h("div", { class: "facade" }, h("i", { class: "lamp" }), ic(ICON_OK(id) ? id : "store", "shop-sign"), h("div", { class: "doorway" }, h("div", { class: "door" }))),
-        h("div", { class: "shop-info" }, h("h3", { text: str(c.name, 30) }), pill(s, c.statusText), h("ul", { class: "shop-lines" }, ...lines.map(l => h("li", { text: str(l, 40) })))));
+        h("div", { class: "shop-info" }, h("h3", { text: str(c.name, 30) }), pill(s, c.statusText), h("ul", { class: "shop-lines" }, ...lines.map(l => h("li", { text: str(l, 40) })))),
+        url ? ic("go", "go") : null);
     }));
   }
   const shelf = $("#shelf"); const inv = S.hq.get("inventory");

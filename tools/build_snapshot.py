@@ -38,6 +38,25 @@ EXTRAS = [
     {"date": "2027-06-20", "type": "holiday", "title": "Father's Day"},
 ]
 
+# ---------------------------------------------------------------- links
+# Every card on the page opens its link in a new tab (https only). Accounts we have open the account; channels
+# we haven't joined yet open the sign-up or seller page. When a sign-up happens, swap in the new account's page.
+LINKS = {
+    "pinterest": "https://www.pinterest.com/CozyRippey/",
+    "instagram": "https://www.instagram.com/cozyrippey/",
+    "tiktok": "https://www.tiktok.com/@cozyrippey",
+    "etsy": "https://www.etsy.com/shop/RippeyGoods",
+    "kdp": "https://kdp.amazon.com/en_US/bookshelf",
+    "merch": "https://merch.amazon.com/",
+    "redbubble": "https://www.redbubble.com/signup",
+    "zazzle": "https://www.zazzle.com/sell",
+    "tiktokshop": "https://seller-us.tiktok.com/",
+    "teepublic": "https://www.teepublic.com/",
+    "ebay": "https://www.ebay.com/sl/sell",
+    "metricool": "https://app.metricool.com/",
+    "etsy_listings": "https://www.etsy.com/your/shops/me/tools/listings",
+}
+
 # ---------------------------------------------------------------- channels
 CHANNELS = [
     # marketing: post counts come from the events on the page
@@ -65,18 +84,20 @@ CHANNELS = [
     {"id": "ebay", "kind": "sell", "order": 8, "name": "eBay", "status": "planned",
      "statusText": "Planned", "lines": ["Spring"]},
 ]
+for _c in CHANNELS:
+    _c["url"] = LINKS[_c["id"]]
 
 # ---------------------------------------------------------------- hq documents
 SUMMARY = {
     "updated": UPDATED,
     "waiting": [
-        {"t": "Check Amazon Merch status", "icon": "merch"},
-        {"t": "Sign up for Redbubble", "icon": "redbubble"},
-        {"t": "Sign up for Zazzle", "icon": "zazzle"},
-        {"t": "Budget planner: $0.20 to list", "icon": "etsy"},
+        {"t": "Check Amazon Merch status", "icon": "merch", "url": LINKS["merch"]},
+        {"t": "Sign up for Redbubble", "icon": "redbubble", "url": LINKS["redbubble"]},
+        {"t": "Sign up for Zazzle", "icon": "zazzle", "url": LINKS["zazzle"]},
+        {"t": "Budget planner: $0.20 to list", "icon": "etsy", "url": LINKS["etsy_listings"]},
     ],
 }
-MARKETING = {"tool": "Metricool", "cap": 20, "plan": "Free plan"}
+MARKETING = {"tool": "Metricool", "cap": 20, "plan": "Free plan", "url": LINKS["metricool"]}
 INVENTORY = {
     "asOf": "2026-12-01",
     "items": [
