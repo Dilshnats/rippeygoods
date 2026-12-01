@@ -1,0 +1,36 @@
+{
+  "asOf": "2026-12-01",
+  "frontNow": {
+    "items": [
+      {"name": "Lined clogs", "sold": "64.6K"},
+      {"name": "Vibration plate"},
+      {"name": "Foundation"},
+      {"name": "Sleep gummies"},
+      {"name": "Cowboy boots"}
+    ],
+    "note": "Signed-out view of shop.tiktok.com on Dec 1"
+  },
+  "guesses": [
+    {"q": "Tank tops?", "a": "Not now", "tone": "no", "note": "Winter lull. Likely back in spring."},
+    {"q": "Socks?", "a": "Yes, a little", "tone": "yes", "note": "Knit socks #6 in womenswear, up 32%."}
+  ],
+  "items": [
+    {"name": "Cozy hoodies & sweatshirts", "emoji": "🧥", "heat": 3, "fit": "make", "note": "Cozy loungewear leads. We print these."},
+    {"name": "Fleece throw blankets", "emoji": "🛋️", "heat": 3, "fit": "make", "note": "Top cozy gift. Print-on-demand works."},
+    {"name": "Gift socks", "emoji": "🧦", "heat": 2, "fit": "make", "note": "Gifts under $30 sell best."},
+    {"name": "Family Christmas tees", "emoji": "🎄", "heat": 2, "fit": "make", "note": "Short window. Ends Dec 25."},
+    {"name": "Mugs & tumblers", "emoji": "☕", "heat": 1, "fit": "make", "note": "Steady gift. Already on our shelf."},
+    {"name": "Fleece-lined tights", "emoji": "🧤", "heat": 2, "fit": "resell", "note": "Winter basic. Needs a supplier."},
+    {"name": "Christmas pajamas", "emoji": "🎅", "heat": 2, "fit": "watch", "note": "Hot now. Gone after Christmas."},
+    {"name": "K-beauty", "emoji": "💄", "heat": 3, "fit": "watch", "note": "Top seller. Not our lane."}
+  ],
+  "factors": ["Low price", "5+ photos", "Good shop score", "Fast shipping"],
+  "sources": [
+    {"name": "TikTok Shop", "url": "https://shop.tiktok.com/"},
+    {"name": "FastMoss: womenswear", "url": "https://fastmoss.com/blog/tiktok-shop-womenswear-best-sellers-november-2026/"},
+    {"name": "FastMoss: November", "url": "https://fastmoss.com/blog/tiktok-shop-november-2026-category-rankings/"},
+    {"name": "TokConnect", "url": "https://tokconnect.com/trends/tiktok-shop/black-friday-2026/"},
+    {"name": "Modern Retail", "url": "https://www.modernretail.co/marketing/tiktok-shop-shines-during-the-black-friday-weekend/"},
+    {"name": "TikTok Newsroom", "url": "https://newsroom.tiktok.com/whats-shaping-the-holiday-season-on-tiktok-shop?lang=en"}
+  ]
+}

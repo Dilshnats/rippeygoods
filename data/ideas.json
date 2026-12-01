@@ -1,0 +1,545 @@
+{
+ "i01": {
+  "created": "2026-12-01T14:00",
+  "emoji": "☕",
+  "from": "claude",
+  "launchBy": "2026-12-15",
+  "note": "",
+  "order": 6,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Couple mug with names",
+  "where": [
+   "etsy",
+   "zazzle"
+  ]
+ },
+ "i02": {
+  "created": "2026-12-01T14:00",
+  "emoji": "📚",
+  "from": "claude",
+  "launchBy": "",
+  "note": "6 designs made Dec 1",
+  "order": 7,
+  "personal": false,
+  "soon": true,
+  "stage": "sprout",
+  "title": "Bookish sweatshirts",
+  "where": [
+   "etsy",
+   "merch",
+   "redbubble"
+  ]
+ },
+ "i03": {
+  "created": "2026-12-01T14:00",
+  "emoji": "📖",
+  "from": "claude",
+  "launchBy": "",
+  "note": "6 designs made Dec 1",
+  "order": 8,
+  "personal": false,
+  "soon": true,
+  "stage": "sprout",
+  "title": "Bookish tees",
+  "where": [
+   "etsy",
+   "merch",
+   "redbubble"
+  ]
+ },
+ "i04": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🍵",
+  "from": "claude",
+  "launchBy": "",
+  "note": "6 designs made Dec 1",
+  "order": 9,
+  "personal": false,
+  "soon": true,
+  "stage": "sprout",
+  "title": "Bookish mugs",
+  "where": [
+   "etsy",
+   "redbubble",
+   "zazzle"
+  ]
+ },
+ "i05": {
+  "created": "2026-12-01T14:00",
+  "emoji": "👵",
+  "from": "claude",
+  "launchBy": "2026-12-20",
+  "note": "",
+  "order": 10,
+  "personal": false,
+  "soon": false,
+  "stage": "seed",
+  "title": "Promoted to Grandma 2027",
+  "where": [
+   "etsy",
+   "merch"
+  ]
+ },
+ "i06": {
+  "created": "2026-12-01T14:00",
+  "emoji": "💕",
+  "from": "claude",
+  "launchBy": "2026-12-20",
+  "note": "",
+  "order": 11,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Grandma mug with names",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i07": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🎓",
+  "from": "claude",
+  "launchBy": "",
+  "note": "",
+  "order": 12,
+  "personal": true,
+  "soon": true,
+  "stage": "seed",
+  "title": "Class of 2027 shirts",
+  "where": [
+   "etsy",
+   "merch"
+  ]
+ },
+ "i08": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🚢",
+  "from": "claude",
+  "launchBy": "2027-01-10",
+  "note": "",
+  "order": 13,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Cruise & girls' trip 2027",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i09": {
+  "created": "2026-12-01T14:00",
+  "emoji": "😂",
+  "from": "claude",
+  "launchBy": "",
+  "note": "",
+  "order": 14,
+  "personal": false,
+  "soon": true,
+  "stage": "seed",
+  "title": "Funny Comfort Colors tees",
+  "where": [
+   "etsy",
+   "merch",
+   "redbubble"
+  ]
+ },
+ "i10": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🐱",
+  "from": "claude",
+  "launchBy": "2027-01",
+  "note": "",
+  "order": 15,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Cat mug with the cat's name",
+  "where": [
+   "etsy",
+   "zazzle"
+  ]
+ },
+ "i11": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🐶",
+  "from": "claude",
+  "launchBy": "2027-01",
+  "note": "",
+  "order": 16,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Dog breed mug with name",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i13": {
+  "created": "2026-12-01T14:00",
+  "emoji": "📱",
+  "from": "claude",
+  "launchBy": "2027-01",
+  "note": "",
+  "order": 17,
+  "personal": false,
+  "soon": false,
+  "stage": "seed",
+  "title": "Undated iPad planner",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i14": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🎂",
+  "from": "claude",
+  "launchBy": "2027-01",
+  "note": "",
+  "order": 18,
+  "personal": false,
+  "soon": false,
+  "stage": "seed",
+  "title": "Funny birthday cards",
+  "where": [
+   "zazzle"
+  ]
+ },
+ "i15": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🕊️",
+  "from": "claude",
+  "launchBy": "2027-02-10",
+  "note": "",
+  "order": 19,
+  "personal": false,
+  "soon": false,
+  "stage": "seed",
+  "title": "Faith tees with verses",
+  "where": [
+   "etsy",
+   "merch"
+  ]
+ },
+ "i16": {
+  "created": "2026-12-01T14:00",
+  "emoji": "💐",
+  "from": "claude",
+  "launchBy": "2027-02-01",
+  "note": "",
+  "order": 20,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Bridesmaid totes with names",
+  "where": [
+   "etsy",
+   "zazzle"
+  ]
+ },
+ "i17": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🥂",
+  "from": "claude",
+  "launchBy": "2027-02-01",
+  "note": "",
+  "order": 21,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Bachelorette shirts",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i18": {
+  "created": "2026-12-01T14:00",
+  "emoji": "💍",
+  "from": "claude",
+  "launchBy": "2027-02-15",
+  "note": "",
+  "order": 22,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Mr & Mrs est. 2027",
+  "where": [
+   "etsy",
+   "zazzle"
+  ]
+ },
+ "i19": {
+  "created": "2026-12-01T14:00",
+  "emoji": "✨",
+  "from": "claude",
+  "launchBy": "2027-01-31",
+  "note": "Test",
+  "order": 23,
+  "personal": false,
+  "soon": false,
+  "stage": "seed",
+  "title": "Bible word search",
+  "where": [
+   "kdp"
+  ]
+ },
+ "i20": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🍎",
+  "from": "claude",
+  "launchBy": "2027-03-15",
+  "note": "",
+  "order": 24,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Teacher tote with name",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i21": {
+  "created": "2026-12-01T14:00",
+  "emoji": "✏️",
+  "from": "claude",
+  "launchBy": "2027-03-15",
+  "note": "",
+  "order": 25,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Teacher mug with name",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i22": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🏫",
+  "from": "claude",
+  "launchBy": "2027-03-15",
+  "note": "",
+  "order": 26,
+  "personal": false,
+  "soon": false,
+  "stage": "seed",
+  "title": "Teacher sweatshirts",
+  "where": [
+   "etsy",
+   "merch"
+  ]
+ },
+ "i23": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🧶",
+  "from": "claude",
+  "launchBy": "2027-03-20",
+  "note": "",
+  "order": 27,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Grandma sweatshirt, names on sleeve",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i24": {
+  "created": "2026-12-01T14:00",
+  "emoji": "💗",
+  "from": "claude",
+  "launchBy": "2027-03-20",
+  "note": "",
+  "order": 28,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Mama sweatshirt with kids' names",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i25": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🩺",
+  "from": "claude",
+  "launchBy": "2027-03-20",
+  "note": "",
+  "order": 29,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Nurse Week tote & mug",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i26": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🙏",
+  "from": "claude",
+  "launchBy": "2027-03-14",
+  "note": "Test",
+  "order": 30,
+  "personal": false,
+  "soon": false,
+  "stage": "seed",
+  "title": "Gratitude journal",
+  "where": [
+   "kdp"
+  ]
+ },
+ "i27": {
+  "created": "2026-12-01T14:00",
+  "emoji": "👔",
+  "from": "claude",
+  "launchBy": "2027-05-01",
+  "note": "",
+  "order": 31,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Dad of [names] shirts",
+  "where": [
+   "etsy",
+   "merch"
+  ]
+ },
+ "i28": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🧔",
+  "from": "claude",
+  "launchBy": "2027-05-01",
+  "note": "",
+  "order": 32,
+  "personal": true,
+  "soon": false,
+  "stage": "seed",
+  "title": "Dad & Papa mugs with names",
+  "where": [
+   "etsy",
+   "zazzle"
+  ]
+ },
+ "i29": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🗓️",
+  "from": "claude",
+  "launchBy": "2027-06-15",
+  "note": "",
+  "order": 33,
+  "personal": false,
+  "soon": false,
+  "stage": "seed",
+  "title": "2027-28 teacher planner",
+  "where": [
+   "etsy"
+  ]
+ },
+ "i30": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🧩",
+  "from": "claude",
+  "launchBy": "2027-03-14",
+  "note": "Only if Vol. 1 sells",
+  "order": 34,
+  "personal": false,
+  "soon": false,
+  "stage": "seed",
+  "title": "Word search for Mom / Dad",
+  "where": [
+   "kdp"
+  ]
+ },
+ "live-classroom": {
+  "created": "2026-12-01T14:00",
+  "emoji": "💌",
+  "from": "claude",
+  "launchBy": "",
+  "note": "Pin Dec 4",
+  "order": 3,
+  "personal": false,
+  "soon": false,
+  "stage": "buzz",
+  "title": "Classroom valentines printable",
+  "where": [
+   "etsy"
+  ]
+ },
+ "live-tinypaws": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🖍️",
+  "from": "claude",
+  "launchBy": "",
+  "note": "Pins Jan 16-20",
+  "order": 2,
+  "personal": false,
+  "soon": false,
+  "stage": "buzz",
+  "title": "Tiny Paws coloring book",
+  "where": [
+   "kdp"
+  ]
+ },
+ "live-valentine": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🐰",
+  "from": "claude",
+  "launchBy": "",
+  "note": "24 items · pins running",
+  "order": 0,
+  "personal": false,
+  "soon": false,
+  "stage": "buzz",
+  "title": "Valentine bunny & bear line",
+  "where": [
+   "etsy"
+  ]
+ },
+ "live-yearround": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🧸",
+  "from": "claude",
+  "launchBy": "",
+  "note": "16 items · pins running",
+  "order": 1,
+  "personal": false,
+  "soon": false,
+  "stage": "buzz",
+  "title": "Cozy year-round line",
+  "where": [
+   "etsy"
+  ]
+ },
+ "make-budget": {
+  "created": "2026-12-01T14:00",
+  "emoji": "💸",
+  "from": "claude",
+  "launchBy": "",
+  "note": "Built · $0.20 to list",
+  "order": 5,
+  "personal": false,
+  "soon": false,
+  "stage": "sprout",
+  "title": "2027 budget planner",
+  "where": [
+   "etsy"
+  ]
+ },
+ "make-wordsearch": {
+  "created": "2026-12-01T14:00",
+  "emoji": "🔎",
+  "from": "claude",
+  "launchBy": "",
+  "note": "In KDP review",
+  "order": 4,
+  "personal": false,
+  "soon": false,
+  "stage": "sprout",
+  "title": "Large print word search",
+  "where": [
+   "kdp"
+  ]
+ }
+}

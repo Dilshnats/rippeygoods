@@ -1,0 +1,876 @@
+{
+ "channels": {
+  "ebay": {
+   "kind": "sell",
+   "lines": [
+    "Spring"
+   ],
+   "name": "eBay",
+   "order": 8,
+   "status": "planned",
+   "statusText": "Planned"
+  },
+  "etsy": {
+   "kind": "sell",
+   "lines": [
+    "41 listings",
+    "0 sales yet"
+   ],
+   "name": "Etsy",
+   "order": 1,
+   "status": "open",
+   "statusText": "Open"
+  },
+  "instagram": {
+   "handle": "cozyrippey",
+   "kind": "market",
+   "name": "Instagram",
+   "order": 2,
+   "status": "testing",
+   "statusText": "First test out"
+  },
+  "kdp": {
+   "kind": "sell",
+   "lines": [
+    "1 book live",
+    "1 in review"
+   ],
+   "name": "Amazon Books",
+   "order": 2,
+   "status": "open",
+   "statusText": "Open"
+  },
+  "merch": {
+   "kind": "sell",
+   "lines": [
+    "You check status"
+   ],
+   "name": "Amazon Merch",
+   "order": 3,
+   "status": "waiting",
+   "statusText": "Applying"
+  },
+  "pinterest": {
+   "boards": 3,
+   "handle": "CozyRippey",
+   "kind": "market",
+   "name": "Pinterest",
+   "order": 1,
+   "status": "live",
+   "statusText": "Posting daily"
+  },
+  "redbubble": {
+   "kind": "sell",
+   "lines": [
+    "Free"
+   ],
+   "name": "Redbubble",
+   "order": 4,
+   "status": "todo",
+   "statusText": "Sign up"
+  },
+  "teepublic": {
+   "kind": "sell",
+   "lines": [
+    "January"
+   ],
+   "name": "TeePublic",
+   "order": 7,
+   "status": "planned",
+   "statusText": "Planned"
+  },
+  "tiktok": {
+   "handle": "cozyrippey",
+   "kind": "market",
+   "name": "TikTok",
+   "order": 3,
+   "status": "testing",
+   "statusText": "First test out"
+  },
+  "tiktokshop": {
+   "kind": "sell",
+   "lines": [
+    "Decide Feb-Mar"
+   ],
+   "name": "TikTok Shop",
+   "order": 6,
+   "status": "planned",
+   "statusText": "Planned"
+  },
+  "zazzle": {
+   "kind": "sell",
+   "lines": [
+    "Free"
+   ],
+   "name": "Zazzle",
+   "order": 5,
+   "status": "todo",
+   "statusText": "Sign up"
+  }
+ },
+ "events": {
+  "2026-11": {
+   "items": [
+    {
+     "date": "2026-11-28",
+     "ref": "1",
+     "status": "posted",
+     "time": "12:00",
+     "title": "Bunny and Bear Couple Mug",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-28",
+     "ref": "29",
+     "status": "posted",
+     "time": "18:00",
+     "title": "Bunny Reading Mug",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-29",
+     "ref": "E2-1",
+     "status": "posted",
+     "time": "09:00",
+     "title": "Tiny Paws: Grocery Shopping Day",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-29",
+     "ref": "5",
+     "status": "posted",
+     "time": "12:00",
+     "title": "Bunny Valentine Sweatshirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-29",
+     "ref": "E2-2",
+     "status": "posted",
+     "time": "15:00",
+     "title": "Tiny Paws: Bunny and Fawn Reading Under a Tree",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-29",
+     "ref": "31",
+     "status": "posted",
+     "time": "18:00",
+     "title": "Bear Iced Coffee Sweatshirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-29",
+     "ref": "E1-B",
+     "status": "posted",
+     "time": "19:00",
+     "title": "Coffee Mug with a Cute Iced Coffee",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-30",
+     "ref": "E2-3",
+     "status": "posted",
+     "time": "09:00",
+     "title": "Tiny Paws: Raccoon and Mouse Bike Ride",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-30",
+     "ref": "8",
+     "status": "posted",
+     "time": "12:00",
+     "title": "Bear Latte T-Shirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-30",
+     "ref": "E3-IG",
+     "status": "posted",
+     "time": "15:00",
+     "title": "Blank page to cozy colors",
+     "type": "instagram"
+    },
+    {
+     "date": "2026-11-30",
+     "ref": "E3-TT",
+     "status": "posted",
+     "time": "15:00",
+     "title": "Blank page to cozy colors",
+     "type": "tiktok"
+    },
+    {
+     "date": "2026-11-30",
+     "ref": "36",
+     "status": "posted",
+     "time": "18:00",
+     "title": "Bunny Flower Bouquet Tote Bag",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-11-30",
+     "ref": "E1-C",
+     "status": "posted",
+     "time": "19:00",
+     "title": "Iced Coffee Bear Mug",
+     "type": "pinterest"
+    }
+   ],
+   "month": "2026-11"
+  },
+  "2026-12": {
+   "items": [
+    {
+     "date": "2026-12-01",
+     "ref": "6",
+     "status": "posted",
+     "time": "12:00",
+     "title": "Bunny and Bear Valentine's Day Card",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-01",
+     "ref": "38",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Plant Shirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-02",
+     "ref": "13",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny and Bear Couple Tote Bag",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-02",
+     "ref": "33",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Iced Coffee Mug",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-03",
+     "ref": "2",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny Half Heart Mug for Valentine's",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-03",
+     "ref": "35",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bunny Flower Bouquet Sweatshirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-04",
+     "ref": "15",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Printable Classroom Valentines for",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-04",
+     "ref": "40",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Plant Tote Bag",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-05",
+     "ref": "10",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bear Half Heart Valentine Tee",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-05",
+     "ref": "26",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bunny Reading Shirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-06",
+     "ref": "14",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny Valentine Hoodie",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-06",
+     "ref": "37",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bunny Flower Bouquet Mug",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-07",
+     "title": "Read 7-day post results",
+     "type": "task"
+    },
+    {
+     "date": "2026-12-07",
+     "ref": "4",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bear in a Latte Cup Mug",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-07",
+     "ref": "39",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Plant Sweatshirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-08",
+     "ref": "28",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bunny Book Tote Bag",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-09",
+     "ref": "30",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Iced Coffee Shirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-10",
+     "ref": "41",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Plant Mug",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-11",
+     "ref": "27",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bunny Reading Sweatshirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-12",
+     "title": "Etsy Ads test (needs your yes)",
+     "type": "task"
+    },
+    {
+     "date": "2026-12-12",
+     "ref": "32",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Iced Coffee Tote Bag",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-13",
+     "ref": "34",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bunny Flower Bouquet Shirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2026-12-25",
+     "title": "Christmas",
+     "type": "holiday"
+    }
+   ],
+   "month": "2026-12"
+  },
+  "2027-01": {
+   "items": [
+    {
+     "date": "2027-01",
+     "title": "TeePublic sign-up",
+     "type": "task"
+    },
+    {
+     "date": "2027-01-01",
+     "ref": "17",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny and Bear Valentine Sweatshirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-02",
+     "ref": "9",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny Half Heart Valentine Tee",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-03",
+     "ref": "11",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny Valentine Tote Bag",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-04",
+     "ref": "19",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bear Half Heart Valentine Crewneck",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-05",
+     "ref": "22",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bear Latte Hoodie",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-06",
+     "ref": "3",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bear Half Heart Mug for Valentine's",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-07",
+     "ref": "20",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny and Bear Valentine T-Shirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-08",
+     "ref": "16",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bear Latte Sweatshirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-09",
+     "ref": "24",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny Half Heart Valentine Hoodie",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-10",
+     "ref": "21",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny Valentine Mug",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-11",
+     "ref": "23",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny and Bear Valentine Hoodie",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-12",
+     "ref": "12",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bear Latte Tote Bag",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-13",
+     "ref": "25",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bear Half Heart Valentine Hoodie",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-14",
+     "ref": "7",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny Valentine T-Shirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-15",
+     "ref": "18",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Bunny Half Heart Valentine Crewneck",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-16",
+     "ref": "TP1",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Tiny Paws: Bunny and Bear Baking Cupcakes",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-17",
+     "ref": "TP2",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Tiny Paws: Grocery Shopping Day",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-18",
+     "ref": "TP3",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Tiny Paws: Bunny and Fawn Reading Under a Tree",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-19",
+     "ref": "TP4",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Tiny Paws: Raccoon and Mouse Bike Ride",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-01-20",
+     "ref": "TP5",
+     "status": "scheduled",
+     "time": "12:00",
+     "title": "Tiny Paws: Bunnies Picking Carrots",
+     "type": "pinterest"
+    }
+   ],
+   "month": "2027-01"
+  },
+  "2027-02": {
+   "items": [
+    {
+     "date": "2027-02-01",
+     "title": "20 free posts open up",
+     "type": "task"
+    },
+    {
+     "date": "2027-02-13",
+     "title": "Galentine's Day",
+     "type": "holiday"
+    },
+    {
+     "date": "2027-02-14",
+     "title": "Valentine's Day",
+     "type": "holiday"
+    },
+    {
+     "date": "2027-02-15",
+     "title": "Decide on TikTok Shop",
+     "type": "task"
+    }
+   ],
+   "month": "2027-02"
+  },
+  "2027-03": {
+   "items": [
+    {
+     "date": "2027-03-28",
+     "title": "Easter",
+     "type": "holiday"
+    }
+   ],
+   "month": "2027-03"
+  },
+  "2027-05": {
+   "items": [
+    {
+     "date": "2027-05-03",
+     "title": "Teacher Appreciation Week",
+     "type": "holiday"
+    },
+    {
+     "date": "2027-05-06",
+     "title": "Nurses Week",
+     "type": "holiday"
+    },
+    {
+     "date": "2027-05-09",
+     "title": "Mother's Day",
+     "type": "holiday"
+    }
+   ],
+   "month": "2027-05"
+  },
+  "2027-06": {
+   "items": [
+    {
+     "date": "2027-06-20",
+     "title": "Father's Day",
+     "type": "holiday"
+    }
+   ],
+   "month": "2027-06"
+  }
+ },
+ "hq": {
+  "inventory": {
+   "asOf": "2026-12-01",
+   "items": [
+    {
+     "label": "Tees",
+     "n": 9,
+     "type": "tee"
+    },
+    {
+     "label": "Sweatshirts",
+     "n": 9,
+     "type": "sweatshirt"
+    },
+    {
+     "label": "Mugs",
+     "n": 9,
+     "type": "mug"
+    },
+    {
+     "label": "Totes",
+     "n": 7,
+     "type": "tote"
+    },
+    {
+     "label": "Hoodies",
+     "n": 5,
+     "type": "hoodie"
+    },
+    {
+     "label": "Cards",
+     "n": 1,
+     "type": "card"
+    },
+    {
+     "label": "Printables",
+     "n": 1,
+     "type": "printable"
+    },
+    {
+     "label": "Books",
+     "n": 2,
+     "type": "book"
+    }
+   ],
+   "results": {
+    "favorites": 0,
+    "sales": 0,
+    "views": 2
+   }
+  },
+  "marketing": {
+   "cap": 20,
+   "plan": "Free plan",
+   "tool": "Metricool"
+  },
+  "resell": {
+   "asOf": "2026-12-01",
+   "next": "Supplier account",
+   "parts": [
+    {
+     "key": "rejected",
+     "label": "Didn't pay",
+     "n": 57
+    },
+    {
+     "key": "blocked",
+     "label": "Blocked",
+     "n": 20
+    },
+    {
+     "key": "sourcing",
+     "label": "Need a supplier",
+     "n": 17
+    },
+    {
+     "key": "verify",
+     "label": "Need your check",
+     "n": 13
+    },
+    {
+     "key": "screened",
+     "label": "Screened out",
+     "n": 2
+    }
+   ],
+   "total": 109,
+   "worth": 0
+  },
+  "summary": {
+   "updated": "2026-12-01T14:00",
+   "waiting": [
+    {
+     "icon": "merch",
+     "t": "Check Amazon Merch status"
+    },
+    {
+     "icon": "redbubble",
+     "t": "Sign up for Redbubble"
+    },
+    {
+     "icon": "zazzle",
+     "t": "Sign up for Zazzle"
+    },
+    {
+     "icon": "etsy",
+     "t": "Budget planner: $0.20 to list"
+    }
+   ]
+  },
+  "trends": {
+   "asOf": "2026-12-01",
+   "factors": [
+    "Low price",
+    "5+ photos",
+    "Good shop score",
+    "Fast shipping"
+   ],
+   "frontNow": {
+    "items": [
+     {
+      "name": "Lined clogs",
+      "sold": "64.6K"
+     },
+     {
+      "name": "Vibration plate"
+     },
+     {
+      "name": "Foundation"
+     },
+     {
+      "name": "Sleep gummies"
+     },
+     {
+      "name": "Cowboy boots"
+     }
+    ],
+    "note": "Signed-out view of shop.tiktok.com on Dec 1"
+   },
+   "guesses": [
+    {
+     "a": "Not now",
+     "note": "Winter lull. Likely back in spring.",
+     "q": "Tank tops?",
+     "tone": "no"
+    },
+    {
+     "a": "Yes, a little",
+     "note": "Knit socks #6 in womenswear, up 32%.",
+     "q": "Socks?",
+     "tone": "yes"
+    }
+   ],
+   "items": [
+    {
+     "emoji": "🧥",
+     "fit": "make",
+     "heat": 3,
+     "name": "Cozy hoodies & sweatshirts",
+     "note": "Cozy loungewear leads. We print these."
+    },
+    {
+     "emoji": "🛋️",
+     "fit": "make",
+     "heat": 3,
+     "name": "Fleece throw blankets",
+     "note": "Top cozy gift. Print-on-demand works."
+    },
+    {
+     "emoji": "🧦",
+     "fit": "make",
+     "heat": 2,
+     "name": "Gift socks",
+     "note": "Gifts under $30 sell best."
+    },
+    {
+     "emoji": "🎄",
+     "fit": "make",
+     "heat": 2,
+     "name": "Family Christmas tees",
+     "note": "Short window. Ends Dec 25."
+    },
+    {
+     "emoji": "☕",
+     "fit": "make",
+     "heat": 1,
+     "name": "Mugs & tumblers",
+     "note": "Steady gift. Already on our shelf."
+    },
+    {
+     "emoji": "🧤",
+     "fit": "resell",
+     "heat": 2,
+     "name": "Fleece-lined tights",
+     "note": "Winter basic. Needs a supplier."
+    },
+    {
+     "emoji": "🎅",
+     "fit": "watch",
+     "heat": 2,
+     "name": "Christmas pajamas",
+     "note": "Hot now. Gone after Christmas."
+    },
+    {
+     "emoji": "💄",
+     "fit": "watch",
+     "heat": 3,
+     "name": "K-beauty",
+     "note": "Top seller. Not our lane."
+    }
+   ],
+   "sources": [
+    {
+     "name": "TikTok Shop",
+     "url": "https://shop.tiktok.com/"
+    },
+    {
+     "name": "FastMoss: womenswear",
+     "url": "https://fastmoss.com/blog/tiktok-shop-womenswear-best-sellers-november-2026/"
+    },
+    {
+     "name": "FastMoss: November",
+     "url": "https://fastmoss.com/blog/tiktok-shop-november-2026-category-rankings/"
+    },
+    {
+     "name": "TokConnect",
+     "url": "https://tokconnect.com/trends/tiktok-shop/black-friday-2026/"
+    },
+    {
+     "name": "Modern Retail",
+     "url": "https://www.modernretail.co/marketing/tiktok-shop-shines-during-the-black-friday-weekend/"
+    },
+    {
+     "name": "TikTok Newsroom",
+     "url": "https://newsroom.tiktok.com/whats-shaping-the-holiday-season-on-tiktok-shop?lang=en"
+    }
+   ]
+  }
+ }
+}
