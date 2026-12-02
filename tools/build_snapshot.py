@@ -201,6 +201,10 @@ def main():
     print(f"wrote {out.relative_to(ROOT)}: {len(posts)} posts ({sum(p['status'] == 'posted' for p in posts)} posted), "
           f"{len(by_month)} months, {len(CHANNELS)} channels")
 
+    from stamp import stamp  # tools/stamp.py: keeps the page version current so open pages reload
+    v, changed = stamp()
+    print(f"page version {v}" + (" (new)" if changed else " (unchanged)"))
+
 
 if __name__ == "__main__":
     main()

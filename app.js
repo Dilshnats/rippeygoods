@@ -667,7 +667,35 @@ const SITE = !!document.querySelector('meta[name="hq-site"]');
 const GH_FILE = "https://api.github.com/repos/Dilshnats/rippeygoods/contents/data/ideas.json";
 const GH_WHO = { name: "Dilshnats", email: "340461194+Dilshnats@users.noreply.github.com" };
 const KEY_STORE = "rippeygoods-hq-key";
-let ghKey = "", ghSha = "", ghIdeas = null, lastSnap = "", lastIdeas = "", pulling = null, pullAgain = false, writeSeq = 0;
+let ghKey = "", ghSha = "", ghIdeas = null, lastSnap = "", lastIdeas = "", pulling = null, pullAgain = false, writeSeq = 0, writing = 0;
+/* New versions: index.html loads app.js?v=<stamp> and version.json holds the newest stamp (tools/stamp.py writes both).
+   When they differ, the page reloads itself, but never while the owner is typing, dragging or saving. */
+const RUN_V = (() => { try { return new URL(document.currentScript.src).searchParams.get("v") || ""; } catch (_) { return ""; } })();
+const RELOAD_KEY = "rippeygoods-hq-reload";
+let newV = "";
+async function checkVersion() {
+  if (!RUN_V) return;
+  let v = "";
+  try { const j = JSON.parse(await fetchText("version.json")); v = j && typeof j.v === "string" ? j.v : ""; } catch (_) { return; }
+  if (!/^[0-9a-f]{8,40}$/.test(v) || v === RUN_V) return;
+  newV = v; maybeReload();
+}
+function busy() {
+  if (S.dragging || writing > 0) return true;
+  for (const id of ["ideaTitle", "keyInput"]) { const el = document.getElementById(id); if (el && el.value.trim()) return true; }
+  const a = document.activeElement;
+  return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+}
+function maybeReload() {
+  if (!newV || busy()) return;
+  let rec = null;
+  try { rec = JSON.parse(sessionStorage.getItem(RELOAD_KEY) || "null"); } catch (_) {}
+  const now = Date.now(), again = !!rec && rec.v === newV;
+  if (again && (rec.n >= 3 || now - rec.t < 120000)) return;   // the site is still catching up: 3 tries, 2 minutes apart
+  try { sessionStorage.setItem(RELOAD_KEY, JSON.stringify({ v: newV, n: again ? rec.n + 1 : 1, t: now, y: Math.round(window.scrollY) })); }
+  catch (_) { return; }   // without the guard a reload could repeat, so stay on this version
+  location.reload();
+}
 const keyLoad = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch (_) { return ""; } };
 const keySave = v => { try { if (v) localStorage.setItem(KEY_STORE, v); else localStorage.removeItem(KEY_STORE); } catch (_) {} };
 const fail = (code, msg) => Object.assign(new Error(msg || code), { code });
@@ -719,7 +747,7 @@ function setIdeas(obj) {
 }
 /* change(ideas) edits a copy; returning false means nothing to save. A save that lost a race reads again and redoes the change. */
 async function ghWrite(change, message) {
-  writeSeq++;
+  writeSeq++; writing++;
   try {
     for (let attempt = 0; ; attempt++) {
       if (!ghSha || !ghIdeas) { const g = await ghRead(); ghSha = g.sha; ghIdeas = g.ideas; }
@@ -735,7 +763,7 @@ async function ghWrite(change, message) {
         throw e;
       }
     }
-  } finally { writeSeq++; }
+  } finally { writeSeq++; writing--; }
 }
 const newId = () => "n" + Array.from(crypto.getRandomValues(new Uint8Array(5)), b => b.toString(16).padStart(2, "0")).join("");
 const titleOf = id => str((S.ideas.get(id) || {}).title, 60) || id;
@@ -851,9 +879,10 @@ function connectSite() {
   wireKey(); renderKey();
   const slow = setTimeout(() => { if (S.dbState === "connecting") { S.dbState = "slow"; scheduleRender(); } }, 10000);
   pull().finally(() => clearTimeout(slow));
-  setInterval(() => { if (document.visibilityState === "visible" && !S.dragging) pull(); }, 60000);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
-  window.addEventListener("focus", () => pull());
+  checkVersion();
+  setInterval(() => { if (document.visibilityState === "visible" && !S.dragging) { pull(); checkVersion(); } }, 60000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pull(); checkVersion(); } else maybeReload(); });
+  window.addEventListener("focus", () => { pull(); checkVersion(); });
   scheduleRender();
 }
 
