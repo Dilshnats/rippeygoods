@@ -696,6 +696,16 @@ function maybeReload() {
   catch (_) { return; }   // without the guard a reload could repeat, so stay on this version
   location.reload();
 }
+/* A self-reload that landed on the new version: say so, put the page back where it was, and clear the guard. */
+function afterUpdate() {
+  let rec = null;
+  try { rec = JSON.parse(sessionStorage.getItem(RELOAD_KEY) || "null"); } catch (_) {}
+  if (!rec || !RUN_V || rec.v !== RUN_V) return;
+  try { sessionStorage.removeItem(RELOAD_KEY); } catch (_) {}
+  toast("Updated ✨");
+  const y = Number(rec.y) || 0;
+  if (y > 0) pull().then(() => setTimeout(() => window.scrollTo({ top: y, behavior: "instant" }), 150));
+}
 const keyLoad = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch (_) { return ""; } };
 const keySave = v => { try { if (v) localStorage.setItem(KEY_STORE, v); else localStorage.removeItem(KEY_STORE); } catch (_) {} };
 const fail = (code, msg) => Object.assign(new Error(msg || code), { code });
@@ -879,6 +889,7 @@ function connectSite() {
   wireKey(); renderKey();
   const slow = setTimeout(() => { if (S.dbState === "connecting") { S.dbState = "slow"; scheduleRender(); } }, 10000);
   pull().finally(() => clearTimeout(slow));
+  afterUpdate();
   checkVersion();
   setInterval(() => { if (document.visibilityState === "visible" && !S.dragging) { pull(); checkVersion(); } }, 60000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { pull(); checkVersion(); } else maybeReload(); });
