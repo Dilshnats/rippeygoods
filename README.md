@@ -1,6 +1,6 @@
-# Rippey Goods HQ
+# Cozy Rippey HQ
 
-The Rippey Goods / Cozy Rippey business board: marketing, shops, launch calendar, trends, idea garden and resell check.
+The Cozy Rippey business board (Etsy shop: RippeyGoods): marketing, shops, launch calendar, trends, idea garden and resell check.
 
 **Live:** https://dilshnats.github.io/rippeygoods/
 

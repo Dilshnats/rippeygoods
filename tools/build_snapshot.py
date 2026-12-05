@@ -1,4 +1,4 @@
-"""Builds data/snapshot.json for the Rippey Goods HQ site: summary, marketing, shops, posts, launch dates,
+"""Builds data/snapshot.json for the Cozy Rippey HQ site: summary, marketing, shops, posts, launch dates,
 inventory, resell numbers and trends. The idea board (data/ideas.json) is the owner's; this never touches it.
 
 The post list comes from the post schedule (pin_schedule/SCHEDULE.md in the product-engine folder on the PC that
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-UPDATED = "2026-12-01T14:00"           # Arizona time of this data
+UPDATED = "2026-12-04T22:55"           # Arizona time of this data
 VERIFIED_UNTIL = "2026-12-01T12:00"    # posts at or before this showed as published
 
 MONTHS = {m: i for i, m in enumerate(
@@ -68,7 +68,7 @@ CHANNELS = [
      "status": "testing", "statusText": "First test out"},
     # selling
     {"id": "etsy", "kind": "sell", "order": 1, "name": "Etsy", "status": "open", "statusText": "Open",
-     "lines": ["41 listings", "0 sales yet"]},
+     "lines": ["147 listings", "0 sales yet"]},
     {"id": "kdp", "kind": "sell", "order": 2, "name": "Amazon Books", "status": "open", "statusText": "Open",
      "lines": ["1 book live", "1 in review"]},
     {"id": "merch", "kind": "sell", "order": 3, "name": "Amazon Merch", "status": "waiting",
@@ -94,23 +94,22 @@ SUMMARY = {
         {"t": "Check Amazon Merch status", "icon": "merch", "url": LINKS["merch"]},
         {"t": "Sign up for Redbubble", "icon": "redbubble", "url": LINKS["redbubble"]},
         {"t": "Sign up for Zazzle", "icon": "zazzle", "url": LINKS["zazzle"]},
-        {"t": "Budget planner: $0.20 to list", "icon": "etsy", "url": LINKS["etsy_listings"]},
     ],
 }
 MARKETING = {"tool": "Metricool", "cap": 20, "plan": "Free plan", "url": LINKS["metricool"]}
-INVENTORY = {
-    "asOf": "2026-12-01",
+INVENTORY = {  # Etsy API count of active listings, 2026-12-04 22:48 AZ (147), + the 2 KDP books
+    "asOf": "2026-12-04",
     "items": [
-        {"type": "tee", "label": "Tees", "n": 9},
-        {"type": "sweatshirt", "label": "Sweatshirts", "n": 9},
-        {"type": "mug", "label": "Mugs", "n": 9},
-        {"type": "tote", "label": "Totes", "n": 7},
+        {"type": "tee", "label": "Tees", "n": 35},
+        {"type": "sweatshirt", "label": "Sweatshirts", "n": 35},
+        {"type": "mug", "label": "Mugs", "n": 35},
+        {"type": "tote", "label": "Totes", "n": 33},
         {"type": "hoodie", "label": "Hoodies", "n": 5},
-        {"type": "card", "label": "Cards", "n": 1},
-        {"type": "printable", "label": "Printables", "n": 1},
+        {"type": "card", "label": "Cards", "n": 2},
+        {"type": "printable", "label": "Printables", "n": 2},
         {"type": "book", "label": "Books", "n": 2},
     ],
-    "results": {"views": 2, "favorites": 0, "sales": 0},
+    "results": {"views": 3, "favorites": 0, "sales": 0},
 }
 RESELL = {
     "asOf": "2026-12-01",

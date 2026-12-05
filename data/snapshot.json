@@ -14,7 +14,7 @@
   "etsy": {
    "kind": "sell",
    "lines": [
-    "41 listings",
+    "147 listings",
     "0 sales yet"
    ],
    "name": "Etsy",
@@ -647,26 +647,26 @@
  },
  "hq": {
   "inventory": {
-   "asOf": "2026-12-01",
+   "asOf": "2026-12-04",
    "items": [
     {
      "label": "Tees",
-     "n": 9,
+     "n": 35,
      "type": "tee"
     },
     {
      "label": "Sweatshirts",
-     "n": 9,
+     "n": 35,
      "type": "sweatshirt"
     },
     {
      "label": "Mugs",
-     "n": 9,
+     "n": 35,
      "type": "mug"
     },
     {
      "label": "Totes",
-     "n": 7,
+     "n": 33,
      "type": "tote"
     },
     {
@@ -676,12 +676,12 @@
     },
     {
      "label": "Cards",
-     "n": 1,
+     "n": 2,
      "type": "card"
     },
     {
      "label": "Printables",
-     "n": 1,
+     "n": 2,
      "type": "printable"
     },
     {
@@ -693,7 +693,7 @@
    "results": {
     "favorites": 0,
     "sales": 0,
-    "views": 2
+    "views": 3
    }
   },
   "marketing": {
@@ -736,7 +736,7 @@
    "worth": 0
   },
   "summary": {
-   "updated": "2026-12-01T14:00",
+   "updated": "2026-12-04T22:55",
    "waiting": [
     {
      "icon": "merch",
@@ -752,11 +752,6 @@
      "icon": "zazzle",
      "t": "Sign up for Zazzle",
      "url": "https://www.zazzle.com/sell"
-    },
-    {
-     "icon": "etsy",
-     "t": "Budget planner: $0.20 to list",
-     "url": "https://www.etsy.com/your/shops/me/tools/listings"
     }
    ]
   },

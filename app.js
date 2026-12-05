@@ -175,7 +175,7 @@ function renderTop() {
   const ok = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(u);
   const txt = ok ? `Updated ${fmtShort(u.slice(0, 10))}, ${fmtTime(u.slice(11, 16))}` : (S.got.hq ? "" : "Loading…");
   $("#updated").textContent = txt;
-  $("#footText").textContent = "Rippey Goods HQ" + (ok ? ` · data from ${fmtDay(u.slice(0, 10))}, ${fmtTime(u.slice(11, 16))}` : "");
+  $("#footText").textContent = "Cozy Rippey HQ" + (ok ? ` · data from ${fmtDay(u.slice(0, 10))}, ${fmtTime(u.slice(11, 16))}` : "");
   $("#todayChip").textContent = fmtDay(today());
   const b = $("#banner"); let msg = "";
   if (S.dbState === "none") msg = "Open the HQ from its link to load the data.";

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="hq-site" content="github">
-<title>Rippey Goods HQ</title>
+<title>Cozy Rippey HQ</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,7 +99,7 @@ button{font:inherit;color:inherit}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:3px solid var(--line)}
 .topbar-in{max-width:1220px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;flex:none}
-.brand-mark{width:42px;height:42px;transition:transform .4s var(--spring)}
+.brand-mark{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--line);box-sizing:border-box;object-fit:cover;background:#FAE6E9;transition:transform .4s var(--spring)}
 .brand:hover .brand-mark{transform:rotate(-10deg) scale(1.1)}
 .brand-mark .ln{stroke-width:2.4}
 .brand-name{font-family:var(--font-logo);font-weight:400;font-size:22px;line-height:1;color:var(--pink);text-shadow:-1.5px -1.5px 0 var(--line),1.5px -1.5px 0 var(--line),1.5px 1.5px 0 var(--line),-1.5px 1.5px 0 var(--line),3px 3px 0 var(--line)}
@@ -188,6 +188,15 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
 @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 .mascot{width:min(300px,86%);height:auto;display:block;overflow:visible}
 .mascot .ln{stroke-width:4}
+/* Oobie peeks out of a pocket (the pocket hides where his arm is cut) and bobs, sways and wiggles like the old pair */
+.oobie-box{position:relative;width:min(250px,72%);aspect-ratio:520/522}
+.o-peek{position:absolute;left:0;top:0;width:100%;animation:opeek 7.4s ease-in-out infinite}
+.o-bob{animation:bob 3.2s ease-in-out infinite}
+.oobie{display:block;width:100%;height:auto;transform-origin:78% 100%;animation:osway 4.6s ease-in-out infinite}
+.o-pocket{position:absolute;left:55.5%;top:70.5%;width:46.5%;height:29.5%;z-index:2;overflow:visible}
+.o-heart{position:absolute;left:1%;top:1%;width:17%;height:auto;z-index:3;overflow:visible}
+@keyframes osway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes opeek{0%,80%,100%{transform:none}85%{transform:translateY(-9px) rotate(-3deg)}90%{transform:translateY(-2px) rotate(2deg)}95%{transform:translateY(-5px)}}
 .m-bunny{animation:bob 3.2s ease-in-out infinite}
 .m-bear{animation:bob 3.2s ease-in-out infinite;animation-delay:-1.6s}
 .ear-l{transform-origin:62px 78px;animation:earl 4.6s ease-in-out infinite}
@@ -478,14 +487,14 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#today" aria-label="Rippey Goods HQ, back to top">
-      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ln" fill="#FFFFFF" cx="17" cy="14" rx="5.5" ry="12" transform="rotate(-10 17 14)"/><ellipse class="ln" fill="#FFFFFF" cx="31" cy="14" rx="5.5" ry="12" transform="rotate(10 31 14)"/><ellipse fill="#FFC2D6" cx="17" cy="15" rx="2.4" ry="7.5" transform="rotate(-10 17 15)"/><ellipse fill="#FFC2D6" cx="31" cy="15" rx="2.4" ry="7.5" transform="rotate(10 31 15)"/><ellipse class="ln" fill="#FFFFFF" cx="24" cy="31" rx="17" ry="14"/><ellipse fill="#41233A" cx="18" cy="30" rx="2" ry="2.6"/><ellipse fill="#41233A" cx="30" cy="30" rx="2" ry="2.6"/><ellipse fill="#FF9CC0" cx="13.5" cy="35" rx="3.2" ry="2"/><ellipse fill="#FF9CC0" cx="34.5" cy="35" rx="3.2" ry="2"/><path class="ln" fill="none" d="M21.5 35.5q2.5 2.4 5 0"/></svg>
-      <span class="brand-name">Rippey Goods</span>
+    <a class="brand" href="#today" aria-label="Cozy Rippey HQ, back to top">
+      <img class="brand-mark" src="media/oobie-avatar.webp" width="42" height="42" alt="">
+      <span class="brand-name">Cozy Rippey</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#today">Today</a>
+      <a href="#shops">Where we sell</a>
       <a href="#market">Marketing</a>
-      <a href="#shops">Shops</a>
       <a href="#calendar">Calendar</a>
       <a href="#trends">Trends</a>
       <a href="#ideas">Ideas</a>
@@ -501,30 +510,18 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
   <section id="today" class="hero" aria-label="Today">
     <div class="sign sticker">
       <div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <svg class="mascot" viewBox="0 0 240 170" role="img" aria-label="Bunny and Bear, the Cozy Rippey mascots">
-        <g class="m-heart"><path class="ln" fill="#FF5C9E" d="M120 54c-9-6.5-13-11-10-15.5 2.2-3.2 6.5-2.6 10 1.4 3.5-4 7.8-4.6 10-1.4 3 4.5-1 9-10 15.5z"/></g>
-        <g class="m-bunny">
-          <g class="ear-l"><ellipse class="ln" fill="#FFFFFF" cx="58" cy="50" rx="14" ry="36" transform="rotate(-12 58 50)"/><ellipse fill="#FFC2D6" cx="58" cy="54" rx="6.5" ry="24" transform="rotate(-12 58 54)"/></g>
-          <g class="ear-r"><ellipse class="ln" fill="#FFFFFF" cx="92" cy="48" rx="14" ry="36" transform="rotate(10 92 48)"/><ellipse fill="#FFC2D6" cx="92" cy="52" rx="6.5" ry="24" transform="rotate(10 92 52)"/></g>
-          <ellipse class="ln" fill="#FFFFFF" cx="75" cy="114" rx="50" ry="42"/>
-          <g class="eyes"><ellipse fill="#41233A" cx="58" cy="110" rx="5" ry="6.5"/><ellipse fill="#41233A" cx="92" cy="110" rx="5" ry="6.5"/><circle fill="#FFFFFF" cx="59.6" cy="107.6" r="1.8"/><circle fill="#FFFFFF" cx="93.6" cy="107.6" r="1.8"/></g>
-          <ellipse fill="#FF9CC0" cx="45" cy="125" rx="9" ry="5.5"/><ellipse fill="#FF9CC0" cx="105" cy="125" rx="9" ry="5.5"/>
-          <ellipse fill="#FF8DBA" cx="75" cy="118" rx="4" ry="3"/>
-          <path class="ln" fill="none" d="M69 123q6 6 12 0"/>
-        </g>
-        <g class="m-bear">
-          <circle class="ln" fill="#E9B88A" cx="142" cy="76" r="16"/><circle fill="#F7D9BB" cx="142" cy="76" r="8"/>
-          <circle class="ln" fill="#E9B88A" cx="210" cy="76" r="16"/><circle fill="#F7D9BB" cx="210" cy="76" r="8"/>
-          <ellipse class="ln" fill="#E9B88A" cx="176" cy="116" rx="48" ry="40"/>
-          <ellipse class="ln" fill="#F7D9BB" cx="176" cy="129" rx="17" ry="12.5"/>
-          <ellipse fill="#41233A" cx="176" cy="123" rx="5.5" ry="4"/>
-          <g class="eyes"><ellipse fill="#41233A" cx="159" cy="111" rx="5" ry="6.5"/><ellipse fill="#41233A" cx="193" cy="111" rx="5" ry="6.5"/><circle fill="#FFFFFF" cx="160.6" cy="108.6" r="1.8"/><circle fill="#FFFFFF" cx="194.6" cy="108.6" r="1.8"/></g>
-          <ellipse fill="#FF9CC0" cx="146" cy="126" rx="8.5" ry="5"/><ellipse fill="#FF9CC0" cx="206" cy="126" rx="8.5" ry="5"/>
-          <path class="ln" fill="none" d="M170 133q6 5 12 0"/>
-        </g>
-      </svg>
-      <h1 class="logo">Rippey Goods</h1>
-      <div class="tags"><span class="chip chip-pink">Cozy Rippey</span><span class="chip" id="todayChip">Today</span><span class="chip">HQ</span></div>
+      <div class="mascot oobie-box" role="img" aria-label="Oobie, the Cozy Rippey mascot, peeking out of a pocket">
+        <div class="o-peek"><div class="o-bob"><img class="oobie" src="media/oobie.webp" width="520" height="466" alt=""></div></div>
+        <svg class="o-pocket" viewBox="0 0 120 76" aria-hidden="true">
+          <path d="M4 9Q60 2 116 9L111 63Q110 73 100 73L20 73Q10 73 9 63Z" fill="#FFB8CF" stroke="#4A1C0C" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M4 9Q60 2 116 9L115 21Q60 14 5 21Z" fill="#FF9DBE" stroke="#4A1C0C" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M14 29Q60 23 106 29L102 59Q101 65 95 65L25 65Q19 65 18 59Z" fill="none" stroke="#FFF6F9" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+          <path d="M60 53c-6-4.3-8.7-7.3-6.7-10.3 1.5-2.1 4.3-1.7 6.7.9 2.3-2.7 5.2-3.1 6.7-.9 2 3-.7 6-6.7 10.3z" fill="#FF5C9E" stroke="#4A1C0C" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+        <svg class="o-heart" viewBox="106 34 28 23" aria-hidden="true"><g class="m-heart"><path class="ln" fill="#FF5C9E" d="M120 54c-9-6.5-13-11-10-15.5 2.2-3.2 6.5-2.6 10 1.4 3.5-4 7.8-4.6 10-1.4 3 4.5-1 9-10 15.5z"/></g></svg>
+      </div>
+      <h1 class="logo">Cozy Rippey</h1>
+      <div class="tags"><span class="chip" id="todayChip">Today</span><span class="chip chip-pink">HQ</span></div>
     </div>
     <div class="stats" id="stats"></div>
     <div class="sticker panel next-panel">
@@ -537,11 +534,6 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
     </div>
   </section>
 
-  <section id="market" aria-labelledby="h-market">
-    <div class="sec-head"><span class="sec-icon ic" data-ic="megaphone"></span><h2 id="h-market">Marketing</h2></div>
-    <div class="mkt-grid" id="mktGrid"></div>
-  </section>
-
   <section id="shops" aria-labelledby="h-shops">
     <div class="sec-head"><span class="sec-icon ic" data-ic="store"></span><h2 id="h-shops">Where we sell</h2></div>
     <div class="street" id="street"></div>
@@ -550,6 +542,11 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
       <div class="shelf-items" id="shelf"></div>
       <div class="plank" aria-hidden="true"></div>
     </div>
+  </section>
+
+  <section id="market" aria-labelledby="h-market">
+    <div class="sec-head"><span class="sec-icon ic" data-ic="megaphone"></span><h2 id="h-market">Marketing</h2></div>
+    <div class="mkt-grid" id="mktGrid"></div>
   </section>
 
   <section id="calendar" aria-labelledby="h-cal">
@@ -612,9 +609,9 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
   </section>
 </main>
 
-<footer class="foot"><span id="footText">Rippey Goods HQ</span></footer>
+<footer class="foot"><span id="footText">Cozy Rippey HQ</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=664405194fe6"></script>
+<script src="app.js?v=709736beea19"></script>
 </body>
 </html>
