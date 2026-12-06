@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-UPDATED = "2026-12-04T22:55"           # Arizona time of this data
+UPDATED = "2026-12-05T20:20"           # Arizona time of this data
 VERIFIED_UNTIL = "2026-12-01T12:00"    # posts at or before this showed as published
 
 MONTHS = {m: i for i, m in enumerate(
@@ -68,7 +68,7 @@ CHANNELS = [
      "status": "testing", "statusText": "First test out"},
     # selling
     {"id": "etsy", "kind": "sell", "order": 1, "name": "Etsy", "status": "open", "statusText": "Open",
-     "lines": ["147 listings", "0 sales yet"]},
+     "lines": ["195 listings", "0 sales yet"]},
     {"id": "kdp", "kind": "sell", "order": 2, "name": "Amazon Books", "status": "open", "statusText": "Open",
      "lines": ["1 book live", "1 in review"]},
     {"id": "merch", "kind": "sell", "order": 3, "name": "Amazon Merch", "status": "waiting",
@@ -97,13 +97,13 @@ SUMMARY = {
     ],
 }
 MARKETING = {"tool": "Metricool", "cap": 20, "plan": "Free plan", "url": LINKS["metricool"]}
-INVENTORY = {  # Etsy API count of active listings, 2026-12-04 22:48 AZ (147), + the 2 KDP books
-    "asOf": "2026-12-04",
+INVENTORY = {  # Etsy API count of active listings, 2026-12-05 20:17 AZ (195), + the 2 KDP books
+    "asOf": "2026-12-05",
     "items": [
-        {"type": "tee", "label": "Tees", "n": 35},
-        {"type": "sweatshirt", "label": "Sweatshirts", "n": 35},
-        {"type": "mug", "label": "Mugs", "n": 35},
-        {"type": "tote", "label": "Totes", "n": 33},
+        {"type": "tee", "label": "Tees", "n": 47},
+        {"type": "sweatshirt", "label": "Sweatshirts", "n": 47},
+        {"type": "mug", "label": "Mugs", "n": 47},
+        {"type": "tote", "label": "Totes", "n": 45},
         {"type": "hoodie", "label": "Hoodies", "n": 5},
         {"type": "card", "label": "Cards", "n": 2},
         {"type": "printable", "label": "Printables", "n": 2},
