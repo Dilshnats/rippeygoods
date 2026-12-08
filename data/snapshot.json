@@ -35,8 +35,8 @@
   "kdp": {
    "kind": "sell",
    "lines": [
-    "1 book live",
-    "1 in review"
+    "3 books live",
+    "Ad running"
    ],
    "name": "Amazon Books",
    "order": 2,
@@ -382,11 +382,6 @@
     },
     {
      "date": "2026-12-12",
-     "title": "Etsy Ads test (needs your yes)",
-     "type": "task"
-    },
-    {
-     "date": "2026-12-12",
      "ref": "32",
      "status": "scheduled",
      "time": "18:00",
@@ -400,6 +395,16 @@
      "time": "18:00",
      "title": "Bunny Flower Bouquet Shirt",
      "type": "pinterest"
+    },
+    {
+     "date": "2026-12-15",
+     "title": "Send Claude an Ads screenshot",
+     "type": "task"
+    },
+    {
+     "date": "2026-12-21",
+     "title": "Word search ad ends",
+     "type": "task"
     },
     {
      "date": "2026-12-25",
@@ -646,8 +651,59 @@
   }
  },
  "hq": {
+  "ads": {
+   "ad": {
+    "book": "B0HTCXF9TP",
+    "end": "2026-12-21",
+    "max": 42,
+    "name": "Word search ad",
+    "nextCheck": "2026-12-15",
+    "perDay": 3,
+    "results": null,
+    "start": "2026-12-08",
+    "status": "live",
+    "statusText": "Running",
+    "url": "https://advertising.amazon.com/"
+   },
+   "books": [
+    {
+     "ad": true,
+     "asin": "B0HTCXF9TP",
+     "img": "media/books/wordsearch.webp",
+     "price": 9.99,
+     "rank": 0,
+     "title": "Large Print Word Search",
+     "url": "https://www.amazon.com/dp/B0HTCXF9TP"
+    },
+    {
+     "asin": "B0HV5H7GKH",
+     "img": "media/books/chess.webp",
+     "price": 12.99,
+     "rank": 0,
+     "title": "Checkmate in One!",
+     "url": "https://www.amazon.com/dp/B0HV5H7GKH"
+    },
+    {
+     "asin": "B0HT7GD1B2",
+     "img": "media/books/tinypaws.webp",
+     "price": 9.99,
+     "rank": 0,
+     "title": "Tiny Paws, Happy Days",
+     "url": "https://www.amazon.com/dp/B0HT7GD1B2"
+    }
+   ],
+   "checked": "2026-12-08T12:25",
+   "etsy": {
+    "asOf": "2026-12-08T12:27",
+    "favorites": 0,
+    "listings": 195,
+    "sales": 0,
+    "url": "https://www.etsy.com/shop/RippeyGoods",
+    "views": 4
+   }
+  },
   "inventory": {
-   "asOf": "2026-12-05",
+   "asOf": "2026-12-08",
    "items": [
     {
      "label": "Tees",
@@ -686,14 +742,14 @@
     },
     {
      "label": "Books",
-     "n": 2,
+     "n": 3,
      "type": "book"
     }
    ],
    "results": {
     "favorites": 0,
     "sales": 0,
-    "views": 3
+    "views": 4
    }
   },
   "marketing": {
@@ -736,7 +792,7 @@
    "worth": 0
   },
   "summary": {
-   "updated": "2026-12-05T20:20",
+   "updated": "2026-12-08T12:30",
    "waiting": [
     {
      "icon": "merch",

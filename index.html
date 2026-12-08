@@ -433,6 +433,35 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
 .bounce{animation:boing .7s var(--spring)}
 @keyframes boing{0%{transform:scale(.8) rotate(-4deg)}60%{transform:scale(1.06) rotate(2deg)}100%{transform:none}}
 
+/* ads + Amazon books */
+.ads{display:flex;flex-direction:column;gap:18px}
+.adcard{padding:18px;display:flex;flex-direction:column;gap:14px}
+.adcard:hover .brand-tile{animation:wiggle .7s var(--spring)}
+.adcard h3{font-family:var(--font-display);font-weight:600;font-size:22px;margin:0;line-height:1.1}
+.ad-days{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pips{display:flex;gap:5px;flex-wrap:wrap}
+.pip{display:block;width:22px;height:22px;border-radius:7px;border:2.5px solid var(--line);background:var(--paper-2)}
+.pip.done{background:var(--mint)}
+.pip.now{background:var(--butter);animation:pulse 1.8s ease-out infinite}
+.ad-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.ad-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ad-num{display:flex;flex-direction:column;gap:4px}
+.an-ic{width:26px;height:26px}
+.ad-src{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:13px;padding:5px 12px;border-radius:999px;border:2.5px dashed var(--line);background:var(--lilac-soft);align-self:flex-start}
+.bk-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bk-head h3{font-family:var(--font-display);font-weight:600;font-size:21px;margin:0}
+.bk-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.bk{padding:14px;display:flex;gap:14px;align-items:center}
+.bk-cover{width:84px;height:108px;flex:none;border-radius:8px;border:2.5px solid var(--line);object-fit:cover;box-shadow:3px 3px 0 var(--line);background:var(--paper-2);transform:rotate(-3deg);transition:transform .4s var(--spring)}
+.bk:hover .bk-cover{transform:rotate(2deg) scale(1.05)}
+.bk-logo{width:72px;height:72px;margin-inline:6px}
+.bk:hover .bk-logo{animation:wiggle .7s var(--spring)}
+.bk-info{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.bk h3{font-family:var(--font-display);font-weight:600;font-size:17px;margin:0;line-height:1.15;overflow-wrap:anywhere}
+.bk-price{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.bk-sale{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:13px;padding:2px 10px;border-radius:999px;border:2px solid var(--line);background:var(--grey-soft)}
+.bk-sale.sold{background:var(--mint-soft)}
+
 /* resell */
 .resell{padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 28px;align-items:center}
 @media (max-width:640px){.resell{grid-template-columns:minmax(0,1fr);justify-items:center}}
@@ -494,6 +523,7 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
     <nav class="nav" aria-label="Sections">
       <a href="#today">Today</a>
       <a href="#shops">Where we sell</a>
+      <a href="#ads">Ads</a>
       <a href="#market">Marketing</a>
       <a href="#calendar">Calendar</a>
       <a href="#trends">Trends</a>
@@ -542,6 +572,11 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
       <div class="shelf-items" id="shelf"></div>
       <div class="plank" aria-hidden="true"></div>
     </div>
+  </section>
+
+  <section id="ads" aria-labelledby="h-ads">
+    <div class="sec-head"><span class="sec-icon ic" data-ic="chart"></span><h2 id="h-ads">Ads &amp; sales</h2></div>
+    <div class="ads" id="adsBox"></div>
   </section>
 
   <section id="market" aria-labelledby="h-market">
@@ -612,6 +647,6 @@ a.li:hover .go-sm,a.li:focus-visible .go-sm{background:var(--pink)}
 <footer class="foot"><span id="footText">Cozy Rippey HQ</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=709736beea19"></script>
+<script src="app.js?v=e25cb8e51231"></script>
 </body>
 </html>

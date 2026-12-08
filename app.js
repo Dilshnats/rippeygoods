@@ -41,7 +41,13 @@ const I = {
   heart: '<svg viewBox="0 0 24 24"><path class="ln" fill="#FF5C9E" d="M12 20.5C5.5 16 3 12.8 3 9.5 3 6.9 5 5 7.4 5c1.9 0 3.5 1.1 4.6 2.8C13.1 6.1 14.7 5 16.6 5 19 5 21 6.9 21 9.5c0 3.3-2.5 6.5-9 11z"/></svg>',
   flag: '<svg viewBox="0 0 24 24"><path class="ln" fill="none" d="M5 21V4"/><path class="ln" fill="#9FD8FF" d="M5 4h12l-2.5 4L17 12H5z"/></svg>',
   sparkle: '<svg viewBox="0 0 24 24"><path class="ln" fill="#FFC93D" d="M12 2.5c.9 4.6 2.9 6.6 7.5 7.5-4.6.9-6.6 2.9-7.5 7.5-.9-4.6-2.9-6.6-7.5-7.5 4.6-.9 6.6-2.9 7.5-7.5z"/></svg>',
-  go: '<svg viewBox="0 0 24 24"><path class="ln" fill="none" stroke-width="3" d="M7.5 16.5l9-9M9.5 7.5h7v7"/></svg>'
+  go: '<svg viewBox="0 0 24 24"><path class="ln" fill="none" stroke-width="3" d="M7.5 16.5l9-9M9.5 7.5h7v7"/></svg>',
+  chart: '<svg viewBox="0 0 32 32"><path class="ln" fill="#9FD8FF" d="M6 18h5v9H6z"/><path class="ln" fill="#7EDCB0" d="M13.5 12h5v15h-5z"/><path class="ln" fill="#FF8DBA" d="M21 6h5v21h-5z"/><path class="ln" fill="none" d="M3.5 27h25"/></svg>',
+  eye: '<svg viewBox="0 0 24 24"><path class="ln" fill="#FFFFFF" d="M2.5 12C5 7.5 8.3 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-5.8 6.5-9.5 6.5S5 16.5 2.5 12z"/><circle class="ln" fill="#9FD8FF" cx="12" cy="12" r="3.6"/><circle cx="12" cy="12" r="1.4" fill="#41233A"/></svg>',
+  tap: '<svg viewBox="0 0 24 24"><path class="ln" fill="#FFB3CF" d="M6 3.5l12.5 8-5.6 1.3 3.2 6.2-2.6 1.3-3.2-6.2L6 18z"/></svg>',
+  coin: '<svg viewBox="0 0 24 24"><circle class="ln" fill="#FFC93D" cx="12" cy="12" r="9"/><path class="ln" fill="none" d="M14.8 8.8c-.6-.9-1.6-1.3-2.8-1.3-1.7 0-2.9.9-2.9 2.2 0 3 5.9 1.6 5.9 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.4M12 5.8v1.7M12 16.5v1.7"/></svg>',
+  box: '<svg viewBox="0 0 24 24"><path class="ln" fill="#F6E3C6" d="M3.5 8L12 4l8.5 4v9L12 21l-8.5-4z"/><path class="ln" fill="none" d="M3.5 8L12 12l8.5-4M12 12v9M7.8 6l8.5 4"/></svg>',
+  camera: '<svg viewBox="0 0 24 24"><path class="ln" fill="#C9B8FF" d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle class="ln" fill="#FFFFFF" cx="12" cy="13" r="3.8"/></svg>'
 };
 const ICON_OK = name => Object.prototype.hasOwnProperty.call(I, name);
 /* card links: https only, opened in a new tab */
@@ -483,10 +489,90 @@ function renderResell() {
       r.next ? h("span", { class: "rnext" }, ic("flag"), h("span", { text: "Next: " + str(r.next, 40) })) : null));
 }
 
+/* ---------- ads + Amazon books ---------- */
+function adDays(start, end) {
+  const out = [];
+  if (!DAY_RE.test(start) || !DAY_RE.test(end)) return out;
+  const d = parseDay(start);
+  for (let k = 0; k < 62 && ymd(d) <= end; k++) { out.push(ymd(d)); d.setDate(d.getDate() + 1); }
+  return out;
+}
+const adNum = (icon, v, label) => h("div", { class: "num ad-num" }, ic(icon, "an-ic"), h("b", { text: v }), h("span", { text: label }));
+const BOOK_IMG = /^media\/books\/[a-z0-9-]+\.webp$/;
+function renderAds() {
+  const box = $("#adsBox");
+  if (!S.got.hq) { if (!box.firstChild) box.append(phs(3)); return; }
+  const a = S.hq.get("ads");
+  if (!a) { box.replaceChildren(h("span", { class: "empty", text: "Ad numbers are on their way." })); return; }
+  const first = firstTime("ads", true);
+  const kids = [];
+  const ad = a.ad && typeof a.ad === "object" ? a.ad : null;
+  if (ad) {
+    const start = str(ad.start, 10), end = str(ad.end, 10), t = today();
+    const days = adDays(start, end);
+    const done = days.length && t > days[days.length - 1];
+    const dayTxt = !days.length ? "" : t < days[0] ? `Starts ${fmtShort(days[0])}` : done ? "Finished" : `Day ${days.filter(d => d <= t).length} of ${days.length}`;
+    const r = ad.results && typeof ad.results === "object" ? ad.results : null;
+    const val = (k, money) => r && r[k] != null && r[k] !== "" ? (money ? "$" + num(r[k]).toFixed(2) : num(r[k]).toLocaleString("en-US")) : "–";
+    const url = linkOf(ad.url);
+    const src = r && DAY_RE.test(str(r.asOf, 10)) ? `Your Ads screenshot · ${fmtShort(str(r.asOf, 10))}`
+      : DAY_RE.test(str(ad.nextCheck, 10)) ? `Fills from your Ads screenshot · ${fmtShort(str(ad.nextCheck, 10))}` : "Fills from your Ads screenshot";
+    kids.push(h(url ? "a" : "article", { class: "adcard sticker pop" + (url ? " linked" : "") + (first ? " rise" : ""), ...goTo(url, "Open Amazon Ads") },
+      h("div", { class: "mkt-top" },
+        ic("kdp", "brand-tile"),
+        h("div", { class: "mkt-name" }, h("h3", { text: str(ad.name, 40) }),
+          h("span", { class: "handle", text: `$${num(ad.perDay)} a day · ${fmtShort(start)} – ${fmtShort(end)}` })),
+        pill(done ? "paused" : ad.status, done ? "Finished" : ad.statusText)),
+      days.length ? h("div", { class: "ad-days" },
+        h("div", { class: "pips", role: "img", "aria-label": dayTxt },
+          ...days.map((d, i) => h("i", { class: "pip" + (d < t ? " done" : d === t ? " now" : ""), title: fmtDay(d), style: `--i:${i}` }))),
+        h("span", { class: "chip", text: dayTxt })) : null,
+      h("div", { class: "ad-nums" },
+        adNum("eye", val("seen"), "Seen"),
+        adNum("tap", val("clicks"), "Clicks"),
+        adNum("coin", val("spent", true), num(ad.max) ? `Spent of $${num(ad.max)}` : "Spent"),
+        adNum("box", val("orders"), "Orders")),
+      h("span", { class: "ad-src" }, ic("camera", "chip-ic"), h("span", { text: src })),
+      url ? ic("go", "go") : null));
+  }
+  const books = Array.isArray(a.books) ? a.books.filter(b => b && typeof b === "object").slice(0, 8) : [];
+  const cards = books.map((b, i) => {
+    const url = linkOf(b.url), rank = num(b.rank), img = BOOK_IMG.test(str(b.img, 60)) ? b.img : null;
+    return h(url ? "a" : "article", { class: "bk sticker pop" + (url ? " linked" : "") + (first ? " rise" : ""), style: `--i:${i + 1}`, ...goTo(url, "Open on Amazon") },
+      img ? h("img", { class: "bk-cover", src: img, width: 84, height: 108, alt: "", loading: "lazy" }) : ic("book", "bk-cover"),
+      h("div", { class: "bk-info" },
+        h("h3", { text: str(b.title, 40) }),
+        h("b", { class: "bk-price", text: "$" + num(b.price).toFixed(2) }),
+        rank > 0 ? h("span", { class: "bk-sale sold" }, ic("star", "chip-ic"), h("span", { text: "Sold! #" + rank.toLocaleString("en-US") }))
+          : h("span", { class: "bk-sale", text: "0 sales yet" }),
+        b.ad ? h("span", { class: "chip chip-pink" }, ic("megaphone", "chip-ic"), h("span", { text: "Ad on" })) : null),
+      url ? ic("go", "go") : null);
+  });
+  const e = a.etsy && typeof a.etsy === "object" ? a.etsy : null;
+  if (e) {
+    const url = linkOf(e.url);
+    cards.push(h(url ? "a" : "article", { class: "bk sticker pop" + (url ? " linked" : "") + (first ? " rise" : ""), style: `--i:${books.length + 1}`, ...goTo(url, "Open the Etsy shop") },
+      ic("etsy", "bk-logo"),
+      h("div", { class: "bk-info" },
+        h("h3", { text: "Etsy shop" }),
+        h("b", { class: "bk-price", text: `${num(e.listings)} listings` }),
+        h("span", { class: "bk-sale" + (num(e.sales) > 0 ? " sold" : "") , text: num(e.sales) > 0 ? `${num(e.sales)} sold!` : "0 sales yet" }),
+        h("span", { class: "chip" }, ic("eye", "chip-ic"), h("span", { text: `${num(e.views)} views · ${num(e.favorites)} ♥` }))),
+      url ? ic("go", "go") : null));
+  }
+  if (cards.length) {
+    const c = str(a.checked, 16);
+    kids.push(h("div", { class: "bk-head" }, h("h3", { text: "Sales check" }),
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(c) ? h("span", { class: "chip", text: `Checked ${fmtShort(c.slice(0, 10))}, ${fmtTime(c.slice(11, 16))}` }) : null));
+    kids.push(h("div", { class: "bk-row" }, ...cards));
+  }
+  box.replaceChildren(...kids);
+}
+
 /* ---------- render loop ---------- */
 function renderAll() {
   S.ev = events();
-  renderTop(); renderHero(); renderMarket(); renderShops(); renderCalendar(); renderTrends(); renderGarden(); renderResell();
+  renderTop(); renderHero(); renderMarket(); renderShops(); renderAds(); renderCalendar(); renderTrends(); renderGarden(); renderResell();
   S.flash = null;
 }
 let raf = 0;

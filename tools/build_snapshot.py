@@ -1,8 +1,10 @@
 """Builds data/snapshot.json for the Cozy Rippey HQ site: summary, marketing, shops, posts, launch dates,
-inventory, resell numbers and trends. The idea board (data/ideas.json) is the owner's; this never touches it.
+inventory, ads and Amazon books, resell numbers and trends. The idea board (data/ideas.json) is the owner's;
+this never touches it.
 
 The post list comes from the post schedule (pin_schedule/SCHEDULE.md in the product-engine folder on the PC that
-runs this), so pass that folder:
+runs this) and the Etsy totals from etsy_stats.jsonl in the same folder (run etsy_stats.py first for fresh
+numbers), so pass that folder:
 
     python tools/build_snapshot.py --engine <engine folder>
 
@@ -15,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-UPDATED = "2026-12-05T20:20"           # Arizona time of this data
+UPDATED = "2026-12-08T12:30"           # Arizona time of this data
 VERIFIED_UNTIL = "2026-12-01T12:00"    # posts at or before this showed as published
 
 MONTHS = {m: i for i, m in enumerate(
@@ -24,7 +26,8 @@ MONTHS = {m: i for i, m in enumerate(
 # ---------------------------------------------------------------- holidays and to-dos
 EXTRAS = [
     {"date": "2026-12-07", "type": "task", "title": "Read 7-day post results"},
-    {"date": "2026-12-12", "type": "task", "title": "Etsy Ads test (needs your yes)"},
+    {"date": "2026-12-15", "type": "task", "title": "Send Claude an Ads screenshot"},
+    {"date": "2026-12-21", "type": "task", "title": "Word search ad ends"},
     {"date": "2026-12-25", "type": "holiday", "title": "Christmas"},
     {"date": "2027-01", "type": "task", "title": "TeePublic sign-up"},
     {"date": "2027-02-01", "type": "task", "title": "20 free posts open up"},
@@ -70,7 +73,7 @@ CHANNELS = [
     {"id": "etsy", "kind": "sell", "order": 1, "name": "Etsy", "status": "open", "statusText": "Open",
      "lines": ["195 listings", "0 sales yet"]},
     {"id": "kdp", "kind": "sell", "order": 2, "name": "Amazon Books", "status": "open", "statusText": "Open",
-     "lines": ["1 book live", "1 in review"]},
+     "lines": ["3 books live", "Ad running"]},
     {"id": "merch", "kind": "sell", "order": 3, "name": "Amazon Merch", "status": "waiting",
      "statusText": "Applying", "lines": ["You check status"]},
     {"id": "redbubble", "kind": "sell", "order": 4, "name": "Redbubble", "status": "todo",
@@ -97,8 +100,8 @@ SUMMARY = {
     ],
 }
 MARKETING = {"tool": "Metricool", "cap": 20, "plan": "Free plan", "url": LINKS["metricool"]}
-INVENTORY = {  # Etsy API count of active listings, 2026-12-05 20:17 AZ (195), + the 2 KDP books
-    "asOf": "2026-12-05",
+INVENTORY = {  # Etsy API count of active listings, 2026-12-05 20:17 AZ (195), + the 3 KDP books
+    "asOf": "2026-12-08",
     "items": [
         {"type": "tee", "label": "Tees", "n": 47},
         {"type": "sweatshirt", "label": "Sweatshirts", "n": 47},
@@ -107,10 +110,32 @@ INVENTORY = {  # Etsy API count of active listings, 2026-12-05 20:17 AZ (195), +
         {"type": "hoodie", "label": "Hoodies", "n": 5},
         {"type": "card", "label": "Cards", "n": 2},
         {"type": "printable", "label": "Printables", "n": 2},
-        {"type": "book", "label": "Books", "n": 2},
+        {"type": "book", "label": "Books", "n": 3},
     ],
-    "results": {"views": 3, "favorites": 0, "sales": 0},
+    "results": None,  # Etsy views, favorites and sales: filled from etsy_stats.jsonl when this runs
 }
+# Ads + Amazon books. Book rank: Seller Assistant get_product (rank 0 = no sale yet; Amazon shows a rank after the
+# first sale). Ad results come only from the owner's Amazon Ads screenshots: when one arrives, fill "results"
+# with {"asOf": "YYYY-MM-DD", "seen": impressions, "clicks": n, "spent": dollars, "orders": n}.
+ADS = {
+    "checked": "2026-12-08T12:25",  # Arizona time of the book check
+    "ad": {
+        "name": "Word search ad", "status": "live", "statusText": "Running", "book": "B0HTCXF9TP",
+        "start": "2026-12-08", "end": "2026-12-21", "perDay": 3, "max": 42, "nextCheck": "2026-12-15",
+        "url": "https://advertising.amazon.com/",
+        "results": None,
+    },
+    "books": [
+        {"asin": "B0HTCXF9TP", "title": "Large Print Word Search", "price": 9.99, "rank": 0,
+         "img": "media/books/wordsearch.webp", "ad": True},
+        {"asin": "B0HV5H7GKH", "title": "Checkmate in One!", "price": 12.99, "rank": 0,
+         "img": "media/books/chess.webp"},
+        {"asin": "B0HT7GD1B2", "title": "Tiny Paws, Happy Days", "price": 9.99, "rank": 0,
+         "img": "media/books/tinypaws.webp"},
+    ],
+}
+for _b in ADS["books"]:
+    _b["url"] = f"https://www.amazon.com/dp/{_b['asin']}"
 RESELL = {
     "asOf": "2026-12-01",
     "total": 109,
@@ -177,10 +202,29 @@ def read_posts(schedule):
     return posts
 
 
+def etsy_numbers(engine):
+    """Shop totals from the newest line of etsy_stats.jsonl (etsy_stats.py writes it): numbers only."""
+    lines = [x for x in (Path(engine) / "etsy_stats.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    d = json.loads(lines[-1])
+    listings, shop = d.get("listings") or [], d.get("shop") or {}
+    return {
+        "asOf": str(d.get("at", ""))[:16],
+        "listings": int(shop.get("listing_active_count") or len(listings)),
+        "views": sum(int(x.get("views") or 0) for x in listings),
+        "favorites": sum(int(x.get("favorites") or 0) for x in listings),
+        "sales": int(shop.get("transaction_sold_count") or 0),
+        "url": LINKS["etsy"],
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--engine", required=True, help="product-engine folder that holds pin_schedule/SCHEDULE.md")
     args = ap.parse_args()
+
+    etsy = etsy_numbers(args.engine)
+    INVENTORY["results"] = {k: etsy[k] for k in ("views", "favorites", "sales")}
+    ADS["etsy"] = etsy
 
     posts = read_posts(Path(args.engine) / "pin_schedule" / "SCHEDULE.md")
     by_month = {}
@@ -193,7 +237,8 @@ def main():
     snapshot = {
         "channels": {c["id"]: {k: v for k, v in c.items() if k != "id"} for c in CHANNELS},
         "events": {month: {"month": month, "items": items} for month, items in by_month.items()},
-        "hq": {"summary": SUMMARY, "marketing": MARKETING, "inventory": INVENTORY, "resell": RESELL, "trends": trends},
+        "hq": {"summary": SUMMARY, "marketing": MARKETING, "inventory": INVENTORY, "resell": RESELL, "trends": trends,
+               "ads": ADS},
     }
     out = ROOT / "data" / "snapshot.json"
     out.write_text(json.dumps(snapshot, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
