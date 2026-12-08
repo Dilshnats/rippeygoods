@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-UPDATED = "2026-12-08T12:30"           # Arizona time of this data
+UPDATED = "2026-12-08T12:53"           # Arizona time of this data
 VERIFIED_UNTIL = "2026-12-01T12:00"    # posts at or before this showed as published
 
 MONTHS = {m: i for i, m in enumerate(

@@ -305,6 +305,14 @@
     },
     {
      "date": "2026-12-05",
+     "ref": "T1",
+     "status": "scheduled",
+     "time": "15:00",
+     "title": "Christmas morning word search",
+     "type": "tiktok"
+    },
+    {
+     "date": "2026-12-05",
      "ref": "26",
      "status": "scheduled",
      "time": "18:00",
@@ -342,6 +350,14 @@
     },
     {
      "date": "2026-12-07",
+     "ref": "T2",
+     "status": "scheduled",
+     "time": "15:00",
+     "title": "Winter word search",
+     "type": "tiktok"
+    },
+    {
+     "date": "2026-12-07",
      "ref": "39",
      "status": "scheduled",
      "time": "18:00",
@@ -349,52 +365,12 @@
      "type": "pinterest"
     },
     {
-     "date": "2026-12-08",
-     "ref": "28",
-     "status": "scheduled",
-     "time": "18:00",
-     "title": "Bunny Book Tote Bag",
-     "type": "pinterest"
-    },
-    {
      "date": "2026-12-09",
-     "ref": "30",
+     "ref": "T3",
      "status": "scheduled",
-     "time": "18:00",
-     "title": "Bear Iced Coffee Shirt",
-     "type": "pinterest"
-    },
-    {
-     "date": "2026-12-10",
-     "ref": "41",
-     "status": "scheduled",
-     "time": "18:00",
-     "title": "Bear Plant Mug",
-     "type": "pinterest"
-    },
-    {
-     "date": "2026-12-11",
-     "ref": "27",
-     "status": "scheduled",
-     "time": "18:00",
-     "title": "Bunny Reading Sweatshirt",
-     "type": "pinterest"
-    },
-    {
-     "date": "2026-12-12",
-     "ref": "32",
-     "status": "scheduled",
-     "time": "18:00",
-     "title": "Bear Iced Coffee Tote Bag",
-     "type": "pinterest"
-    },
-    {
-     "date": "2026-12-13",
-     "ref": "34",
-     "status": "scheduled",
-     "time": "18:00",
-     "title": "Bunny Flower Bouquet Shirt",
-     "type": "pinterest"
+     "time": "15:00",
+     "title": "Holiday baking word search",
+     "type": "tiktok"
     },
     {
      "date": "2026-12-15",
@@ -590,6 +566,54 @@
      "date": "2027-02-01",
      "title": "20 free posts open up",
      "type": "task"
+    },
+    {
+     "date": "2027-02-01",
+     "ref": "28",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bunny Book Tote Bag",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-02-02",
+     "ref": "30",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Iced Coffee Shirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-02-03",
+     "ref": "41",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Plant Mug",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-02-04",
+     "ref": "27",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bunny Reading Sweatshirt",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-02-05",
+     "ref": "32",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bear Iced Coffee Tote Bag",
+     "type": "pinterest"
+    },
+    {
+     "date": "2027-02-06",
+     "ref": "34",
+     "status": "scheduled",
+     "time": "18:00",
+     "title": "Bunny Flower Bouquet Shirt",
+     "type": "pinterest"
     },
     {
      "date": "2027-02-13",
@@ -792,7 +816,7 @@
    "worth": 0
   },
   "summary": {
-   "updated": "2026-12-08T12:30",
+   "updated": "2026-12-08T12:53",
    "waiting": [
     {
      "icon": "merch",
