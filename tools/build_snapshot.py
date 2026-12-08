@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-UPDATED = "2026-12-08T13:35"           # Arizona time of this data
-VERIFIED_UNTIL = "2026-12-01T12:00"    # posts at or before this showed as published
+UPDATED = "2026-12-08T16:15"           # Arizona time of this data
+VERIFIED_UNTIL = "2026-12-08T16:05"    # posts at or before this showed as published
 
 MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], start=1)}
@@ -26,6 +26,8 @@ MONTHS = {m: i for i, m in enumerate(
 # ---------------------------------------------------------------- holidays and to-dos
 EXTRAS = [
     {"date": "2026-12-07", "type": "task", "title": "Read 7-day post results"},
+    {"date": "2026-12-09", "type": "task", "title": "Send Claude the chess promo screenshot"},
+    {"date": "2026-12-10", "type": "task", "title": "Chess video: 2-day views"},
     {"date": "2026-12-15", "type": "task", "title": "Send Claude an Ads screenshot"},
     {"date": "2026-12-21", "type": "task", "title": "Word search ad ends"},
     {"date": "2026-12-25", "type": "holiday", "title": "Christmas"},
@@ -66,9 +68,9 @@ CHANNELS = [
     {"id": "pinterest", "kind": "market", "order": 1, "name": "Pinterest", "handle": "CozyRippey",
      "status": "live", "statusText": "Posting daily", "boards": 3},
     {"id": "instagram", "kind": "market", "order": 2, "name": "Instagram", "handle": "cozyrippey",
-     "status": "testing", "statusText": "First test out"},
+     "status": "testing", "statusText": "Chess video out"},
     {"id": "tiktok", "kind": "market", "order": 3, "name": "TikTok", "handle": "cozyrippey",
-     "status": "testing", "statusText": "First test out"},
+     "status": "testing", "statusText": "Chess video out"},
     # selling
     {"id": "etsy", "kind": "sell", "order": 1, "name": "Etsy", "status": "open", "statusText": "Open",
      "lines": ["195 listings", "0 sales yet"]},
@@ -94,6 +96,8 @@ for _c in CHANNELS:
 SUMMARY = {
     "updated": UPDATED,
     "waiting": [
+        {"t": "Pin a comment on the chess TikTok", "icon": "tiktok", "url": LINKS["tiktok"]},
+        {"t": "Put shop links in the Instagram bio", "icon": "instagram", "url": LINKS["instagram"]},
         {"t": "Check Amazon Merch status", "icon": "merch", "url": LINKS["merch"]},
         {"t": "Sign up for Redbubble", "icon": "redbubble", "url": LINKS["redbubble"]},
         {"t": "Sign up for Zazzle", "icon": "zazzle", "url": LINKS["zazzle"]},
@@ -125,6 +129,7 @@ ADS = {
         "url": "https://advertising.amazon.com/",
         "results": None,
     },
+    "ads": [],  # every ad card, filled below; "ad" (the Amazon ad) stays for pages that haven't reloaded yet
     "books": [
         {"asin": "B0HTCXF9TP", "title": "Large Print Word Search", "price": 9.99, "rank": 0,
          "img": "media/books/wordsearch.webp", "ad": True},
@@ -136,6 +141,20 @@ ADS = {
 }
 for _b in ADS["books"]:
     _b["url"] = f"https://www.amazon.com/dp/{_b['asin']}"
+# TikTok Promote on the chess video CV2: the owner paid $24 in the TikTok app on 2026-12-08 about 4:08 PM AZ, goal
+# "Reach more people", 12 hours (TikTok's estimate: 8,520-30,770 views, 745+ likes and comments). Views, likes and
+# comments: Metricool TKPO07-09 for TikTok video 7717073214937024525 (organic + paid). Spent: the owner's Promote
+# screenshot. Fill "results" with {"asOf": "YYYY-MM-DD", "views": n, "likes": n, "comments": n, "spent": dollars}.
+TIKTOK_PROMO = {
+    "kind": "tiktok", "name": "Chess video promo", "status": "waiting", "statusText": "In review",
+    "start": "2026-12-08", "end": "2026-12-09", "hours": 12, "max": 24,
+    "url": "https://www.tiktok.com/@cozyrippey/video/7717073214937024525",
+    "nums": [["eye", "views", "Views"], ["heart", "likes", "Likes"], ["chat", "comments", "Comments"],
+             ["coin", "spent", "Spent"]],
+    "src": "Fills from Metricool + your Promote screenshot",
+    "results": None,
+}
+ADS["ads"] = [ADS["ad"], TIKTOK_PROMO]
 RESELL = {
     "asOf": "2026-12-01",
     "total": 109,
@@ -171,16 +190,18 @@ def short_title(title, board):
 
 
 def parse_when(when):
-    # "Sat Nov 28, 12 PM" -> 2026-11-28, 12:00 (Nov/Dec are 2026, Jan-Oct are 2027)
-    m = re.match(r"\w{3} (\w{3}) (\d{1,2}), (\d{1,2}) (AM|PM)", when.strip())
-    mon, day, hour, ampm = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
+    # "Sat Nov 28, 12 PM" -> 2026-11-28, 12:00; "Tue Dec 8, 4:05 PM" -> 2026-12-08, 16:05
+    # (Nov/Dec are 2026, Jan-Oct are 2027)
+    m = re.match(r"\w{3} (\w{3}) (\d{1,2}), (\d{1,2})(?::(\d{2}))? (AM|PM)", when.strip())
+    mon, day, hour, ampm = m.group(1), int(m.group(2)), int(m.group(3)), m.group(5)
+    minute = int(m.group(4) or 0)
     month = MONTHS[mon]
     year = 2026 if month >= 11 else 2027
     if ampm == "PM" and hour != 12:
         hour += 12
     if ampm == "AM" and hour == 12:
         hour = 0
-    return f"{year:04d}-{month:02d}-{day:02d}", f"{hour:02d}:00"
+    return f"{year:04d}-{month:02d}-{day:02d}", f"{hour:02d}:{minute:02d}"
 
 
 def read_posts(schedule):

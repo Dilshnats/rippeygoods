@@ -47,7 +47,8 @@ const I = {
   tap: '<svg viewBox="0 0 24 24"><path class="ln" fill="#FFB3CF" d="M6 3.5l12.5 8-5.6 1.3 3.2 6.2-2.6 1.3-3.2-6.2L6 18z"/></svg>',
   coin: '<svg viewBox="0 0 24 24"><circle class="ln" fill="#FFC93D" cx="12" cy="12" r="9"/><path class="ln" fill="none" d="M14.8 8.8c-.6-.9-1.6-1.3-2.8-1.3-1.7 0-2.9.9-2.9 2.2 0 3 5.9 1.6 5.9 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.4M12 5.8v1.7M12 16.5v1.7"/></svg>',
   box: '<svg viewBox="0 0 24 24"><path class="ln" fill="#F6E3C6" d="M3.5 8L12 4l8.5 4v9L12 21l-8.5-4z"/><path class="ln" fill="none" d="M3.5 8L12 12l8.5-4M12 12v9M7.8 6l8.5 4"/></svg>',
-  camera: '<svg viewBox="0 0 24 24"><path class="ln" fill="#C9B8FF" d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle class="ln" fill="#FFFFFF" cx="12" cy="13" r="3.8"/></svg>'
+  camera: '<svg viewBox="0 0 24 24"><path class="ln" fill="#C9B8FF" d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle class="ln" fill="#FFFFFF" cx="12" cy="13" r="3.8"/></svg>',
+  chat: '<svg viewBox="0 0 24 24"><path class="ln" fill="#7EDCB0" d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7A2.5 2.5 0 0 1 6.5 4z"/></svg>'
 };
 const ICON_OK = name => Object.prototype.hasOwnProperty.call(I, name);
 /* card links: https only, opened in a new tab */
@@ -499,6 +500,39 @@ function adDays(start, end) {
 }
 const adNum = (icon, v, label) => h("div", { class: "num ad-num" }, ic(icon, "an-ic"), h("b", { text: v }), h("span", { text: label }));
 const BOOK_IMG = /^media\/books\/[a-z0-9-]+\.webp$/;
+/* One card per ad. An Amazon ad (kind "kdp", the default) shows day pips and Seen / Clicks / Spent / Orders from the
+   owner's Ads screenshots. A short promotion (e.g. TikTok Promote) sets "hours" instead of pips and its own "nums"
+   ([icon, results key, label], at most 4) and "src" line. */
+const AD_NUMS = [["eye", "seen", "Seen"], ["tap", "clicks", "Clicks"], ["coin", "spent", "Spent"], ["box", "orders", "Orders"]];
+function adCard(ad, first) {
+  const start = str(ad.start, 10), end = str(ad.end, 10), t = today(), hours = num(ad.hours);
+  const kind = ICON_OK(str(ad.kind, 20)) ? str(ad.kind, 20) : "kdp";
+  const days = adDays(start, end);
+  const done = days.length && t > days[days.length - 1];
+  const dayTxt = !days.length ? "" : t < days[0] ? `Starts ${fmtShort(days[0])}` : done ? "Finished" : `Day ${days.filter(d => d <= t).length} of ${days.length}`;
+  const r = ad.results && typeof ad.results === "object" ? ad.results : null;
+  const val = (k, money) => r && r[k] != null && r[k] !== "" ? (money ? "$" + num(r[k]).toFixed(2) : num(r[k]).toLocaleString("en-US")) : "–";
+  const url = linkOf(ad.url);
+  const src = str(ad.src, 70) || (r && DAY_RE.test(str(r.asOf, 10)) ? `Your Ads screenshot · ${fmtShort(str(r.asOf, 10))}`
+    : DAY_RE.test(str(ad.nextCheck, 10)) ? `Fills from your Ads screenshot · ${fmtShort(str(ad.nextCheck, 10))}` : "Fills from your Ads screenshot");
+  const handle = hours ? `$${num(ad.max)} · ${hours} hours · ${fmtShort(start)}` : `$${num(ad.perDay)} a day · ${fmtShort(start)} – ${fmtShort(end)}`;
+  const nums = (Array.isArray(ad.nums) && ad.nums.length ? ad.nums : AD_NUMS).filter(n => Array.isArray(n) && n.length >= 3).slice(0, 4);
+  return h(url ? "a" : "article", { class: "adcard sticker pop" + (url ? " linked" : "") + (first ? " rise" : ""), ...goTo(url, kind === "kdp" ? "Open Amazon Ads" : "Open the post") },
+    h("div", { class: "mkt-top" },
+      ic(kind, "brand-tile"),
+      h("div", { class: "mkt-name" }, h("h3", { text: str(ad.name, 40) }), h("span", { class: "handle", text: handle })),
+      pill(done ? "paused" : ad.status, done ? "Finished" : ad.statusText)),
+    days.length && !hours ? h("div", { class: "ad-days" },
+      h("div", { class: "pips", role: "img", "aria-label": dayTxt },
+        ...days.map((d, i) => h("i", { class: "pip" + (d < t ? " done" : d === t ? " now" : ""), title: fmtDay(d), style: `--i:${i}` }))),
+      h("span", { class: "chip", text: dayTxt })) : null,
+    h("div", { class: "ad-nums" }, ...nums.map(([icon, key, label]) => {
+      const money = key === "spent";
+      return adNum(str(icon, 20), val(str(key, 20), money), money && num(ad.max) ? `${str(label, 20)} of $${num(ad.max)}` : str(label, 20));
+    })),
+    h("span", { class: "ad-src" }, ic(kind === "kdp" ? "camera" : "chart", "chip-ic"), h("span", { text: src })),
+    url ? ic("go", "go") : null);
+}
 function renderAds() {
   const box = $("#adsBox");
   if (!S.got.hq) { if (!box.firstChild) box.append(phs(3)); return; }
@@ -506,35 +540,8 @@ function renderAds() {
   if (!a) { box.replaceChildren(h("span", { class: "empty", text: "Ad numbers are on their way." })); return; }
   const first = firstTime("ads", true);
   const kids = [];
-  const ad = a.ad && typeof a.ad === "object" ? a.ad : null;
-  if (ad) {
-    const start = str(ad.start, 10), end = str(ad.end, 10), t = today();
-    const days = adDays(start, end);
-    const done = days.length && t > days[days.length - 1];
-    const dayTxt = !days.length ? "" : t < days[0] ? `Starts ${fmtShort(days[0])}` : done ? "Finished" : `Day ${days.filter(d => d <= t).length} of ${days.length}`;
-    const r = ad.results && typeof ad.results === "object" ? ad.results : null;
-    const val = (k, money) => r && r[k] != null && r[k] !== "" ? (money ? "$" + num(r[k]).toFixed(2) : num(r[k]).toLocaleString("en-US")) : "–";
-    const url = linkOf(ad.url);
-    const src = r && DAY_RE.test(str(r.asOf, 10)) ? `Your Ads screenshot · ${fmtShort(str(r.asOf, 10))}`
-      : DAY_RE.test(str(ad.nextCheck, 10)) ? `Fills from your Ads screenshot · ${fmtShort(str(ad.nextCheck, 10))}` : "Fills from your Ads screenshot";
-    kids.push(h(url ? "a" : "article", { class: "adcard sticker pop" + (url ? " linked" : "") + (first ? " rise" : ""), ...goTo(url, "Open Amazon Ads") },
-      h("div", { class: "mkt-top" },
-        ic("kdp", "brand-tile"),
-        h("div", { class: "mkt-name" }, h("h3", { text: str(ad.name, 40) }),
-          h("span", { class: "handle", text: `$${num(ad.perDay)} a day · ${fmtShort(start)} – ${fmtShort(end)}` })),
-        pill(done ? "paused" : ad.status, done ? "Finished" : ad.statusText)),
-      days.length ? h("div", { class: "ad-days" },
-        h("div", { class: "pips", role: "img", "aria-label": dayTxt },
-          ...days.map((d, i) => h("i", { class: "pip" + (d < t ? " done" : d === t ? " now" : ""), title: fmtDay(d), style: `--i:${i}` }))),
-        h("span", { class: "chip", text: dayTxt })) : null,
-      h("div", { class: "ad-nums" },
-        adNum("eye", val("seen"), "Seen"),
-        adNum("tap", val("clicks"), "Clicks"),
-        adNum("coin", val("spent", true), num(ad.max) ? `Spent of $${num(ad.max)}` : "Spent"),
-        adNum("box", val("orders"), "Orders")),
-      h("span", { class: "ad-src" }, ic("camera", "chip-ic"), h("span", { text: src })),
-      url ? ic("go", "go") : null));
-  }
+  const ads = (Array.isArray(a.ads) ? a.ads : a.ad ? [a.ad] : []).filter(x => x && typeof x === "object").slice(0, 4);
+  for (const ad of ads) kids.push(adCard(ad, first));
   const books = Array.isArray(a.books) ? a.books.filter(b => b && typeof b === "object").slice(0, 8) : [];
   const cards = books.map((b, i) => {
     const url = linkOf(b.url), rank = num(b.rank), img = BOOK_IMG.test(str(b.img, 60)) ? b.img : null;
