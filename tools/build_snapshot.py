@@ -143,12 +143,12 @@ for _b in ADS["books"]:
     _b["url"] = f"https://www.amazon.com/dp/{_b['asin']}"
 # TikTok Promote on the chess video CV2: the owner paid $24 in the TikTok app on 2026-12-08 about 4:08 PM AZ, goal
 # "Reach more people", 12 hours (TikTok's estimate: 8,520-30,770 views, 745+ likes and comments). Views, likes and
-# comments: Metricool TKPO07-09 for TikTok video 7717073214937024525 (organic + paid). Spent: the owner's Promote
+# comments: Metricool TKPO07-09 for TikTok video 7717073186692615438 (organic + paid). Spent: the owner's Promote
 # screenshot. Fill "results" with {"asOf": "YYYY-MM-DD", "views": n, "likes": n, "comments": n, "spent": dollars}.
 TIKTOK_PROMO = {
     "kind": "tiktok", "name": "Chess video promo", "status": "waiting", "statusText": "In review",
     "start": "2026-12-08", "end": "2026-12-09", "hours": 12, "max": 24,
-    "url": "https://www.tiktok.com/@cozyrippey/video/7717073214937024525",
+    "url": "https://www.tiktok.com/@cozyrippey/video/7717073186692615438",
     "nums": [["eye", "views", "Views"], ["heart", "likes", "Likes"], ["chat", "comments", "Comments"],
              ["coin", "spent", "Spent"]],
     "src": "Fills from Metricool + your Promote screenshot",
