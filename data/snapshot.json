@@ -757,8 +757,13 @@
        "Spent"
       ]
      ],
-     "results": null,
-     "src": "Fills from Metricool + your Promote screenshot",
+     "results": {
+      "asOf": "2026-12-11",
+      "comments": 5,
+      "likes": 38,
+      "views": 17723
+     },
+     "src": "Views from Metricool · Dec 11",
      "start": "2026-12-08",
      "status": "waiting",
      "statusText": "In review",
@@ -792,9 +797,9 @@
      "url": "https://www.amazon.com/dp/B0HT7GD1B2"
     }
    ],
-   "checked": "2026-12-10T13:36",
+   "checked": "2026-12-11T13:40",
    "etsy": {
-    "asOf": "2026-12-10T13:33",
+    "asOf": "2026-12-11T13:33",
     "favorites": 0,
     "listings": 195,
     "sales": 0,
@@ -892,7 +897,7 @@
    "worth": 0
   },
   "summary": {
-   "updated": "2026-12-10T13:36",
+   "updated": "2026-12-11T13:40",
    "waiting": [
     {
      "icon": "tiktok",
