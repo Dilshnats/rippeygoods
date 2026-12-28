@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-UPDATED = "2026-12-25T13:34"           # Arizona time of this data
-VERIFIED_UNTIL = "2026-12-08T16:05"    # posts at or before this showed as published
+UPDATED = "2026-12-28T13:36"           # Arizona time of this data
+VERIFIED_UNTIL = "2026-12-20T10:00"    # posts at or before this showed as published
 
 MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], start=1)}
@@ -75,7 +75,7 @@ CHANNELS = [
     {"id": "etsy", "kind": "sell", "order": 1, "name": "Etsy", "status": "open", "statusText": "Open",
      "lines": ["195 listings", "0 sales yet"]},
     {"id": "kdp", "kind": "sell", "order": 2, "name": "Amazon Books", "status": "open", "statusText": "Open",
-     "lines": ["3 books live", "Ad running"]},
+     "lines": ["3 books live", "Ad ended"]},
     {"id": "merch", "kind": "sell", "order": 3, "name": "Amazon Merch", "status": "waiting",
      "statusText": "Applying", "lines": ["You check status"]},
     {"id": "redbubble", "kind": "sell", "order": 4, "name": "Redbubble", "status": "todo",
@@ -122,7 +122,7 @@ INVENTORY = {  # Etsy API count of active listings, 2026-12-05 20:17 AZ (195), +
 # first sale). Ad results come only from the owner's Amazon Ads screenshots: when one arrives, fill "results"
 # with {"asOf": "YYYY-MM-DD", "seen": impressions, "clicks": n, "spent": dollars, "orders": n}.
 ADS = {
-    "checked": "2026-12-25T13:34",  # Arizona time of the book check
+    "checked": "2026-12-28T13:36",  # Arizona time of the book check
     "ad": {
         "name": "Word search ad", "status": "live", "statusText": "Running", "book": "B0HTCXF9TP",
         "start": "2026-12-08", "end": "2026-12-21", "perDay": 3, "max": 42, "nextCheck": "2026-12-15",
@@ -151,8 +151,8 @@ TIKTOK_PROMO = {
     "url": "https://www.tiktok.com/@cozyrippey/video/7717073186692615438",
     "nums": [["eye", "views", "Views"], ["heart", "likes", "Likes"], ["chat", "comments", "Comments"],
              ["coin", "spent", "Spent"]],
-    "src": "Views from Metricool \u00b7 Dec 15",
-    "results": {"asOf": "2026-12-15", "views": 17791, "likes": 49, "comments": 5},
+    "src": "Views from Metricool \u00b7 Dec 28",
+    "results": {"asOf": "2026-12-28", "views": 17838, "likes": 52, "comments": 5},
 }
 ADS["ads"] = [ADS["ad"], TIKTOK_PROMO]
 RESELL = {
