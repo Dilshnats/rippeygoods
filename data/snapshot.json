@@ -765,14 +765,14 @@
      "url": "https://www.amazon.com/dp/B0HT7GD1B2"
     }
    ],
-   "checked": "2026-12-29T13:34",
+   "checked": "2026-12-30T13:34",
    "etsy": {
-    "asOf": "2026-12-29T13:33",
+    "asOf": "2026-12-30T13:33",
     "favorites": 0,
     "listings": 195,
     "sales": 0,
     "url": "https://www.etsy.com/shop/RippeyGoods",
-    "views": 13
+    "views": 14
    }
   },
   "inventory": {
@@ -822,7 +822,7 @@
    "results": {
     "favorites": 0,
     "sales": 0,
-    "views": 13
+    "views": 14
    }
   },
   "marketing": {
@@ -865,7 +865,7 @@
    "worth": 0
   },
   "summary": {
-   "updated": "2026-12-29T13:34",
+   "updated": "2026-12-30T13:34",
    "waiting": [
     {
      "icon": "tiktok",
