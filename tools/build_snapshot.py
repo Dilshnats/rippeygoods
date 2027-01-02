@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-UPDATED = "2026-12-31T13:34"           # Arizona time of this data
-VERIFIED_UNTIL = "2026-12-20T10:00"    # posts at or before this showed as published
+UPDATED = "2027-01-01T17:18"           # Arizona time of this data
+VERIFIED_UNTIL = "2027-01-01T12:00"    # posts at or before this showed as published
 
 MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], start=1)}
@@ -122,7 +122,7 @@ INVENTORY = {  # Etsy API count of active listings, 2026-12-05 20:17 AZ (195), +
 # first sale). Ad results come only from the owner's Amazon Ads screenshots: when one arrives, fill "results"
 # with {"asOf": "YYYY-MM-DD", "seen": impressions, "clicks": n, "spent": dollars, "orders": n}.
 ADS = {
-    "checked": "2026-12-31T13:34",  # Arizona time of the book check
+    "checked": "2027-01-01T17:18",  # Arizona time of the book check
     "ad": {
         "name": "Word search ad", "status": "live", "statusText": "Running", "book": "B0HTCXF9TP",
         "start": "2026-12-08", "end": "2026-12-21", "perDay": 3, "max": 42, "nextCheck": "2026-12-15",

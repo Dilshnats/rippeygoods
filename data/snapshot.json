@@ -434,7 +434,7 @@
     {
      "date": "2027-01-01",
      "ref": "17",
-     "status": "scheduled",
+     "status": "posted",
      "time": "12:00",
      "title": "Bunny and Bear Valentine Sweatshirt",
      "type": "pinterest"
@@ -765,9 +765,9 @@
      "url": "https://www.amazon.com/dp/B0HT7GD1B2"
     }
    ],
-   "checked": "2026-12-31T13:34",
+   "checked": "2027-01-01T17:18",
    "etsy": {
-    "asOf": "2026-12-31T13:34",
+    "asOf": "2027-01-01T17:17",
     "favorites": 0,
     "listings": 195,
     "sales": 0,
@@ -865,7 +865,7 @@
    "worth": 0
   },
   "summary": {
-   "updated": "2026-12-31T13:34",
+   "updated": "2027-01-01T17:18",
    "waiting": [
     {
      "icon": "tiktok",
